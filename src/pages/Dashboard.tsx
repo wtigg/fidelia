@@ -139,6 +139,7 @@ export default function Dashboard() {
                   <Pie data={segments} dataKey="value" isAnimationActive={false} innerRadius={42} outerRadius={68} paddingAngle={2} stroke="none">
                     {segments.map((s) => <Cell key={s.seg} fill={SEG_COLOR[s.seg]} />)}
                   </Pie>
+                  <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e2ddd0', fontSize: 12 }} itemStyle={{ color: '#2b3d33' }} formatter={(v, n) => [`${Number(v).toLocaleString('fr-CA')} donateurs`, n]} />
                 </PieChart>
               </ResponsiveContainer>
             </div>

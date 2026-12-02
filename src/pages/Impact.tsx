@@ -14,6 +14,8 @@ import { useStore } from '../state/store.tsx'
 import kdd from '../data/kdd98.json'
 
 const tooltipStyle = { borderRadius: 12, border: '1px solid #e2ddd0', fontSize: 12 }
+/** Survol des barres : léger voile vert au lieu du bloc gris par défaut, qui masquait la barre */
+const barCursor = { fill: '#1c794a', fillOpacity: 0.06 }
 const axis = { tick: { fontSize: 11, fill: '#8f8c80' } }
 /** Légende lisible : le texte reste foncé, seule la pastille porte la couleur de la série */
 const legendText = (v: unknown) => <span style={{ color: '#4a5249' }}>{String(v)}</span>
@@ -149,7 +151,7 @@ export default function Impact() {
                         <CartesianGrid vertical={false} stroke="#ece7da" />
                         <XAxis dataKey="name" interval={0} tickLine={false} axisLine={false} height={44} tick={<WrapTick />} />
                         <YAxis {...axis} tickLine={false} axisLine={false} width={56} tickFormatter={kTick} />
-                        <Tooltip contentStyle={tooltipStyle} formatter={(v) => formatMoney(Number(v))} />
+                        <Tooltip cursor={barCursor} contentStyle={tooltipStyle} formatter={(v) => [formatMoney(Number(v)), 'Dons récupérés par an']} />
                         <Bar dataKey="value" isAnimationActive={false} radius={[6, 6, 0, 0]} label={{ position: 'top', fontSize: 12, fill: '#2b3d33', formatter: (v: unknown) => formatMoney(Number(v)) }}>
                           {bars.map((b) => <Cell key={b.name} fill={b.color} />)}
                         </Bar>
@@ -183,7 +185,7 @@ export default function Impact() {
                   <CartesianGrid vertical={false} stroke="#ece7da" />
                   <XAxis dataKey="name" interval={0} tickLine={false} axisLine={false} height={44} tick={<WrapTick />} />
                   <YAxis {...axis} tickLine={false} axisLine={false} width={56} tickFormatter={kTick} />
-                  <Tooltip contentStyle={tooltipStyle} formatter={(v) => formatMoney(Number(v))} />
+                  <Tooltip cursor={barCursor} contentStyle={tooltipStyle} formatter={(v) => formatMoney(Number(v))} />
                   <Legend itemSorter={null} formatter={legendText} wrapperStyle={{ fontSize: 12 }} />
                   <Bar isAnimationActive={false} dataKey="Au hasard" fill="#d9d3c4" radius={[4, 4, 0, 0]} minPointSize={2}><LabelList dataKey="Au hasard" content={BarValue} /></Bar>
                   <Bar isAnimationActive={false} dataKey="Méthode habituelle" fill="#b5ca91" radius={[4, 4, 0, 0]} minPointSize={2}><LabelList dataKey="Méthode habituelle" content={BarValue} /></Bar>
