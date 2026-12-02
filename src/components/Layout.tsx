@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { AlertTriangle, BrainCircuit, Database, HeartHandshake, LayoutDashboard, Loader2, Mail, Menu, PlayCircle, Sparkles, TrendingUp, Users, Zap } from 'lucide-react'
+import { AlertTriangle, BrainCircuit, Database, LayoutDashboard, Loader2, Mail, Menu, PlayCircle, Sparkles, TrendingUp, Users, Zap } from 'lucide-react'
 import { formatDate } from '../lib/dates.ts'
 import { ORG_NAME, setEmailContext } from '../lib/emails.ts'
 import { MODEL_SPECS } from '../ml/pipeline.ts'
 import { useStore } from '../state/store.tsx'
 import { GuidedTour } from './tour/GuidedTour.tsx'
-import { cx } from './ui.tsx'
+import { Logo, cx } from './ui.tsx'
 
 const NAV = [
   { to: '/', label: 'Tableau de bord', icon: LayoutDashboard },
@@ -30,6 +30,14 @@ export function Layout({ children }: { children: ReactNode }) {
   const handled = new Set(campaign.map((c) => c.donorId))
   const recos = scores.filter((s) => s.action && !handled.has(s.donorId)).length
 
+  // Échap ferme le menu sur téléphone
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   // les brouillons de courriels citent le dernier don réel (montant, date)
   useEffect(() => setEmailContext(dataset), [dataset])
 
@@ -43,15 +51,15 @@ export function Layout({ children }: { children: ReactNode }) {
           onClick={() => setOpen(false)}
           className={({ isActive }) =>
             cx(
-              'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-              isActive ? 'bg-white/10 text-white' : 'text-brand-100/70 hover:bg-white/5 hover:text-white',
+              'group flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm font-medium transition-colors',
+              isActive ? 'bg-white/[0.14] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]' : 'text-white/75 hover:bg-white/[0.07] hover:text-white',
             )
           }
         >
-          <Icon className="size-4" />
+          <Icon className="size-4 shrink-0" strokeWidth={1.75} />
           <span className="flex-1">{label}</span>
-          {to === '/recommandations' && recos > 0 && <span title="Recommandations pas encore traitées" className="rounded-md bg-gold px-1.5 text-xs font-semibold text-brand-900 tabular-nums">{recos}</span>}
-          {to === '/campagnes' && drafts > 0 && <span className="rounded-md bg-white/15 px-1.5 text-xs tabular-nums">{drafts}</span>}
+          {to === '/recommandations' && recos > 0 && <span title="Recommandations pas encore traitées" className="rounded-md bg-gold px-1.5 text-xs font-semibold leading-5 text-brand-900 tabular-nums">{recos}</span>}
+          {to === '/campagnes' && drafts > 0 && <span className="rounded-md bg-white/15 px-1.5 text-xs leading-5 tabular-nums">{drafts}</span>}
         </NavLink>
       ))}
     </nav>
@@ -59,11 +67,9 @@ export function Layout({ children }: { children: ReactNode }) {
 
   const sidebar = (
     <div className="flex h-full flex-col bg-brand-900 px-3 py-5 text-white">
-      <div className="mb-8 flex items-center gap-2.5 px-3">
-        <span className="grid size-8 place-items-center rounded-lg bg-gold text-brand-900">
-          <HeartHandshake className="size-[18px]" />
-        </span>
-        <span className="font-display text-xl font-semibold">Fidélia</span>
+      <div className="mb-7 flex items-center gap-2.5 px-3">
+        <Logo className="size-8" />
+        <span className="font-display text-[24px] leading-none">Fidélia</span>
       </div>
       {nav}
       <button
@@ -72,11 +78,11 @@ export function Layout({ children }: { children: ReactNode }) {
           setTourStep(0)
           navigate('/')
         }}
-        className="mt-6 flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-brand-100/60 transition-colors hover:bg-white/5 hover:text-white"
+        className="mt-6 flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-white/75 transition-colors hover:bg-white/[0.07] hover:text-white"
       >
-        <PlayCircle className="size-4" /> Visite guidée
+        <PlayCircle className="size-4 shrink-0" strokeWidth={1.75} /> Visite guidée
       </button>
-      <div className="mt-auto rounded-xl bg-white/5 p-3 text-xs text-brand-100/70">
+      <div className="mt-auto rounded-xl bg-white/[0.06] p-3 text-xs leading-5 text-white/75">
         <p className="font-medium text-white">{ORG_NAME}</p>
         <p className="mt-0.5">{dataset.donors.length.toLocaleString('fr-CA')} donateurs · {dataset.source === 'demo' ? 'données de démo' : dataset.source === 'csv' ? 'fichier importé' : 'base en ligne'}</p>
         <p className="mt-0.5">Données au {formatDate(dataset.refDate)}</p>
@@ -87,7 +93,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </>
           ) : (
             <>
-              <span className="size-1.5 rounded-full bg-emerald-400" /> Modèle entraîné le {formatDate(modelTrainedAt)}
+              <span className="size-1.5 rounded-full bg-gold" /> Modèle entraîné le {formatDate(modelTrainedAt)}
             </>
           )}
         </p>
@@ -98,15 +104,15 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen lg:pl-64">
       <aside className="fixed inset-y-0 left-0 hidden w-64 lg:block">{sidebar}</aside>
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-stone-200 bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
-        <span className="font-display text-lg font-semibold text-brand-900">Fidélia</span>
-        <button onClick={() => setOpen(true)} aria-label="Menu" className="rounded-lg p-2 text-stone-600 hover:bg-stone-100">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-stone-200 bg-white px-4 py-3 lg:hidden">
+        <span className="flex items-center gap-2"><Logo className="size-7" /><span className="font-display text-lg leading-none text-brand-900">Fidélia</span></span>
+        <button onClick={() => setOpen(true)} aria-label="Menu" aria-expanded={open} className="rounded-lg p-2 text-stone-600 hover:bg-stone-100">
           <Menu className="size-5" />
         </button>
       </div>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/30" onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 bg-brand-900/40" onClick={() => setOpen(false)} />
           <div className="absolute inset-y-0 left-0 w-64">{sidebar}</div>
         </div>
       )}

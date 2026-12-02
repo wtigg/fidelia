@@ -89,17 +89,17 @@ export default function Donors() {
             <tbody className="divide-y divide-stone-100">
               {list.slice(0, limit).map((s) => {
                 const d = donorsById.get(s.donorId)!
-                const color = s.segment === 'monthly' ? '#e11d48' : s.segment === 'lapsed' ? '#d97706' : '#1f7a4d'
+                const color = s.segment === 'monthly' ? (s.churnProb !== undefined && s.actionProb === s.churnProb ? '#c81e45' : '#c2410c') : s.segment === 'lapsed' ? '#17663f' : '#2b6cb0'
                 return (
                   <tr key={s.donorId} className="cursor-pointer hover:bg-stone-50" onClick={() => setOpen(s.donorId)}>
                     <Td>
-                      <p className="font-medium text-stone-900">{d.firstName} {d.lastName}</p>
-                      <p className="text-xs text-stone-500">{d.city}</p>
+                      <p className="max-w-[16rem] break-words font-medium text-stone-900">{d.firstName} {d.lastName}</p>
+                      <p className="max-w-[16rem] truncate text-xs text-stone-500">{d.city}</p>
                     </Td>
                     <Td className="hidden sm:table-cell"><span title={SEGMENT_HELP[s.segment]}><Badge className={SEGMENT_TONE[s.segment]}>{SEGMENT_LABELS[s.segment]}{s.segment === 'lapsed' && s.features.recencyDays < 365 && donorsById.get(s.donorId)?.churnDate ? ' · mensuel arrêté' : ''}</Badge></span></Td>
                     <Td className="hidden text-right tabular-nums sm:table-cell">{formatMoney(s.features.amount12m)}</Td>
                     <Td className="hidden text-right tabular-nums text-stone-600 sm:table-cell">il y a {s.features.recencyDays} j</Td>
-                    <Td className="hidden text-right tabular-nums text-stone-600 md:table-cell">{Math.round(s.features.openRate3m * 100)} %</Td>
+                    <Td className="hidden text-right tabular-nums text-stone-600 md:table-cell">{Math.round(s.features.openRate3m * 100)} %</Td>
                     <Td className="hidden sm:table-cell">
                       <div className="flex items-center gap-2">
                         <ProbBar value={s.actionProb} color={color} width="w-16" word={s.segment === 'monthly' ? (s.churnProb !== undefined && s.actionProb === s.churnProb ? "risque d'arrêt" : 'chance de hausse') : s.segment === 'lapsed' ? 'chance de retour' : 'chance de passer au mensuel'} />

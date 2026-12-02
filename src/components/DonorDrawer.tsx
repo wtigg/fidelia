@@ -14,7 +14,7 @@ import { TechDetails } from './plain/TechDetails.tsx'
 
 function formatFeature(k: keyof Features, v: number): string {
   if (k === 'amount12m' || k === 'avgGift') return formatMoney(v)
-  if (k === 'openRate3m') return `${Math.round(v * 100)} %`
+  if (k === 'openRate3m') return `${Math.round(v * 100)} %`
   if (k === 'engagementTrend') return `${v > 0 ? '+' : ''}${Math.round(v * 100)} pts`
   if (k === 'amountTrend' || k === 'lastGiftRatio') return `${v > 0 ? '+' : ''}${fx(v, 2)}`
   if (['anniversarySoon', 'emailOptOut', 'isAnnual', 'channelWeb', 'channelEvent', 'channelStreet', 'seasonQ4'].includes(k)) return v ? 'oui' : 'non'
@@ -55,7 +55,7 @@ export function DonorDrawer({ donorId, onClose }: { donorId: string | null; onCl
       : score.segment === 'lapsed' ? 'reactivation' : 'conversion'
   const report = reports[kind]
   const inCampaign = campaign.find((c) => c.donorId === donor.id && c.status !== 'dismissed')
-  const color = score.action ? ACTION_COLOR[score.action] : '#78716c'
+  const color = score.action ? ACTION_COLOR[score.action] : '#646a5f'
   const maxImpact = Math.max(0.01, ...score.reasons.map((r) => r.impact))
 
   return (
@@ -88,7 +88,7 @@ export function DonorDrawer({ donorId, onClose }: { donorId: string | null; onCl
               <div>
                 <p className="text-sm text-stone-500">{PROB_LABEL[kind]}</p>
                 <p className="mt-1 text-4xl font-semibold tabular-nums" style={{ color }}>
-                  {Math.round(score.actionProb * 100)} %
+                  {Math.round(score.actionProb * 100)} %
                 </p>
                 <p className="mt-1 text-xs text-stone-500">
                   {!report ? 'Modèle indisponible' : report.deployed === 'rfm' ? 'Méthode habituelle (dernier don, fréquence, montant)' : 'Modèle qui apprend des dons passés'}
@@ -106,7 +106,7 @@ export function DonorDrawer({ donorId, onClose }: { donorId: string | null; onCl
                 <p className="mt-2 text-sm text-stone-500">
                   <span title="Chance × montant annuel du donateur : la valeur en jeu, pas un don déjà gagné" className="cursor-help underline decoration-dotted underline-offset-2">Dons espérés sur un an</span> <span className="font-semibold text-stone-900">{formatMoney(score.expectedValue)}</span>
                 </p>
-                {score.thankReason && <p className="mt-2 text-sm text-pink-700">À remercier : {score.thankReason}</p>}
+                {score.thankReason && <p className="mt-2 text-sm text-stone-700">À remercier : {score.thankReason}</p>}
                 {score.suggestedMonthly && score.action !== 'churn_prevention' && score.action !== 'reactivation' && (
                   <p className="text-sm text-stone-500">
                     Montant mensuel suggéré <span className="font-semibold text-stone-900">{score.suggestedMonthly} $</span>
@@ -118,7 +118,7 @@ export function DonorDrawer({ donorId, onClose }: { donorId: string | null; onCl
               <div className="mt-4 flex items-center gap-2 border-t border-stone-100 pt-4">
                 {inCampaign?.status === 'control' ? (
                   <p className="flex items-start gap-1.5 text-sm text-stone-600">
-                    <FlaskConical className="mt-0.5 size-4 shrink-0" /> Mis de côté pour mesurer : ce donateur fait partie des donateurs (environ 10 %) qu'on ne contacte pas cette fois, pour vérifier si les courriels font une vraie différence.
+                    <FlaskConical className="mt-0.5 size-4 shrink-0" /> Mis de côté pour mesurer : ce donateur fait partie des donateurs (environ 10 %) qu'on ne contacte pas cette fois, pour vérifier si les courriels font une vraie différence.
                   </p>
                 ) : inCampaign ? (
                   <p className="flex items-center gap-1.5 text-sm text-brand-700">
@@ -158,21 +158,21 @@ export function DonorDrawer({ donorId, onClose }: { donorId: string | null; onCl
           </div>
         </Card>
 
-        <Card title="Historique sur 24 mois" subtitle="Dons reçus (barres vertes), paiements échoués (barres rouges) et part des courriels ouverts (courbe orange)">
+        <Card title="Historique sur 24 mois" subtitle="Dons reçus (barres vertes), paiements échoués (barres rouges) et part des courriels ouverts (courbe jaune)">
           <div className="h-56 px-2 py-4">
             <ResponsiveContainer>
               <ComposedChart data={history} margin={{ left: 0, right: 8, top: 4 }}>
-                <CartesianGrid vertical={false} stroke="#f0eeec" />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#a8a29e' }} tickLine={false} axisLine={false} interval={3} />
-                <YAxis yAxisId="eur" tick={{ fontSize: 11, fill: '#a8a29e' }} tickLine={false} axisLine={false} width={44} tickFormatter={(v) => `${v} $`} />
-                <YAxis yAxisId="pct" orientation="right" domain={[0, 100]} width={48} tick={{ fontSize: 11, fill: '#d97706' }} tickLine={false} axisLine={false} tickFormatter={(v) => `${v}\u00a0%`} />
+                <CartesianGrid vertical={false} stroke="#ece7da" />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#8f8c80' }} tickLine={false} axisLine={false} interval={3} />
+                <YAxis yAxisId="eur" tick={{ fontSize: 11, fill: '#8f8c80' }} tickLine={false} axisLine={false} width={44} tickFormatter={(v) => `${v} $`} />
+                <YAxis yAxisId="pct" orientation="right" domain={[0, 100]} width={48} tick={{ fontSize: 11, fill: '#9a7412' }} tickLine={false} axisLine={false} tickFormatter={(v) => `${v}\u00a0%`} />
                 <Tooltip
-                  contentStyle={{ borderRadius: 12, border: '1px solid #e7e5e4', fontSize: 12 }}
-                  formatter={(v, name) => [name === 'open' ? `${v} %` : `${v} $`, name === 'paid' ? 'Don' : name === 'failed' ? 'Échec de paiement' : 'Ouverture des courriels']}
+                  contentStyle={{ borderRadius: 12, border: '1px solid #e2ddd0', fontSize: 12 }}
+                  formatter={(v, name) => [name === 'open' ? `${v} %` : `${v} $`, name === 'paid' ? 'Don' : name === 'failed' ? 'Échec de paiement' : 'Ouverture des courriels']}
                 />
-                <Bar yAxisId="eur" dataKey="paid" stackId="a" fill="#1f7a4d" radius={[3, 3, 0, 0]} />
-                <Bar yAxisId="eur" dataKey="failed" stackId="a" fill="#f43f5e" radius={[3, 3, 0, 0]} />
-                <Line yAxisId="pct" dataKey="open" stroke="#d97706" strokeWidth={2} dot={false} connectNulls />
+                <Bar yAxisId="eur" dataKey="paid" stackId="a" fill="#1c794a" radius={[3, 3, 0, 0]} />
+                <Bar yAxisId="eur" dataKey="failed" stackId="a" fill="#c81e45" radius={[3, 3, 0, 0]} />
+                <Line yAxisId="pct" dataKey="open" stroke="#e0ad2c" strokeWidth={2} dot={false} connectNulls />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -181,10 +181,10 @@ export function DonorDrawer({ donorId, onClose }: { donorId: string | null; onCl
         <TechDetails label="Voir le détail">
         <p className="mb-3 text-xs text-stone-500">
           {report ? `Méthode : ${ALGORITHM_LABELS[report.deployed]} · horizon ${kind === 'churn' ? '90 jours' : '6 mois'}.` : ''}
-          {score.segment === 'monthly' && kind === 'churn' && score.upgradeProb !== undefined && ` Chance d'augmenter son don (6 mois) : ${Math.round(score.upgradeProb * 100)} %.`}
-          {score.segment === 'monthly' && kind === 'upgrade' && score.churnProb !== undefined && ` Risque d'arrêt (90 jours) : ${Math.round(score.churnProb * 100)} %.`}
+          {score.segment === 'monthly' && kind === 'churn' && score.upgradeProb !== undefined && ` Chance d'augmenter son don (6 mois) : ${Math.round(score.upgradeProb * 100)} %.`}
+          {score.segment === 'monthly' && kind === 'upgrade' && score.churnProb !== undefined && ` Risque d'arrêt (90 jours) : ${Math.round(score.churnProb * 100)} %.`}
         </p>
-        <Card title="Variables vues par le modèle" subtitle={`Calculées au ${formatDate(dataset.refDate)} à partir des données passées uniquement`}>
+        <Card className="overflow-hidden" title="Variables vues par le modèle" subtitle={`Calculées au ${formatDate(dataset.refDate)} à partir des données passées uniquement`}>
           <dl className="grid grid-cols-2 gap-px bg-stone-100 text-sm">
             {FEATURE_KEYS.map((k) => (
               <div key={k} className="bg-white px-5 py-3">

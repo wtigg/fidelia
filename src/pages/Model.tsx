@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from 'recharts'
-import { AlertTriangle, BrainCircuit, CheckCircle2, Database, Loader2, RefreshCw, Shuffle, Trophy, XCircle } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Database, Loader2, RefreshCw, Shuffle, XCircle } from 'lucide-react'
 import { Badge, Button, Card, PageHeader, Stat, Tabs, Td, Th, cx } from '../components/ui.tsx'
 import { TechDetails, WrapTabs } from '../components/plain/TechDetails.tsx'
 import { Term } from '../components/plain/Term.tsx'
@@ -15,9 +15,9 @@ import { ALGORITHM_LABELS, MODEL_KINDS, MODEL_SPECS, explain, governanceDecision
 import { useStore, type AlgoChoice } from '../state/store.tsx'
 import kdd from '../data/kdd98.json'
 
-const ALGO_COLOR: Record<Algorithm, string> = { logistic: '#1f7a4d', gbdt: '#7c3aed', ensemble: '#d97706', rfm: '#a8a29e' }
-const tooltipStyle = { borderRadius: 12, border: '1px solid #e7e5e4', fontSize: 12 }
-const axis = { tick: { fontSize: 11, fill: '#a8a29e' } }
+const ALGO_COLOR: Record<Algorithm, string> = { logistic: '#2b6cb0', gbdt: '#17663f', ensemble: '#c2410c', rfm: '#8aa65e' }
+const tooltipStyle = { borderRadius: 12, border: '1px solid #e2ddd0', fontSize: 12 }
+const axis = { tick: { fontSize: 11, fill: '#8f8c80' } }
 const pctTick = (v: number) => `${Math.round(v * 100)}%`
 type Tab = ModelKind | 'kdd'
 
@@ -96,12 +96,10 @@ function ModelDetail({ report, kind, choice, onChoice, trainMs }: { report: Mode
       <Card>
         <div className="p-6">
           <div className="flex items-start gap-4">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl text-white" style={{ background: MODEL_COLOR[kind] }}>
-              <BrainCircuit className="size-5" />
-            </span>
+            <span aria-hidden className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ background: MODEL_COLOR[kind] }} />
             <div className="min-w-0">
               <p className="text-sm text-stone-500">{MODEL_SPECS[kind].question}</p>
-              <h2 className="mt-1 font-display text-xl font-semibold leading-snug text-stone-900 sm:text-2xl">
+              <h2 className="mt-1 font-display text-xl leading-snug text-stone-900 sm:text-2xl">
                 {fallback && manual
                   ? <>Choix manuel : la méthode habituelle classe cette liste, le modèle n'est pas utilisé.</>
                   : fallback
@@ -150,13 +148,13 @@ function ModelDetail({ report, kind, choice, onChoice, trainMs }: { report: Mode
         <Method kind={kind} />
         <p className="mt-6 text-sm text-stone-600">
           Autres façons de lire le même résultat : la <Term k="precision">précision pour trouver les bons donateurs</Term> est {t ? <><b>{t} fois</b> celle</> : 'proche de celle'} de la méthode habituelle (rapport des AUC-PR) ;
-          les 10 % de donateurs les mieux classés contiennent <b>{fx(sel.top10.lift, 1)} fois</b> plus de vrais cas qu'un tirage au hasard (lift).
+          les 10 % de donateurs les mieux classés contiennent <b>{fx(sel.top10.lift, 1)} fois</b> plus de vrais cas qu'un tirage au hasard (lift).
         </p>
         <div className="mt-4 grid grid-cols-2 gap-4 xl:grid-cols-4">
           <Stat label="Exemples (entraîn. / valid. / test)" value={<span className="text-xl">{report.nTrain.toLocaleString('fr-CA')} / {report.nVal.toLocaleString('fr-CA')} / {report.nTest.toLocaleString('fr-CA')}</span>} hint={`${report.positivesTrain} cas positifs à l'entraînement`} />
           <Stat label="Taux de base" value={formatPct(report.baseRate)} hint="part des cas positifs : la cible est rare" />
           <Stat label="AUC-PR du modèle" value={fx(sel.ap, 3)} hint={`règle RFM : ${fx(rfm.ap, 3)} · précision ×${t ?? fx(ratio, 1)} vs méthode habituelle`} tone="good" />
-          <Stat label="Utilisé pour classer" value={<span className="text-xl">{ALGORITHM_LABELS[report.deployed]}</span>} hint={usedHint} icon={<Trophy className="size-4" />} tone={!report.deployedAuto || report.deployed === 'rfm' ? 'default' : 'gold'} />
+          <Stat label="Utilisé pour classer" value={<span className="text-xl">{ALGORITHM_LABELS[report.deployed]}</span>} hint={usedHint} tone={!report.deployedAuto || report.deployed === 'rfm' ? 'default' : 'gold'} />
         </div>
 
         <Requirements report={report} onAuto={() => onChoice('auto')} />
@@ -182,18 +180,15 @@ function Method({ kind }: { kind: ModelKind }) {
   const steps = [
     { t: 'Photo à une date T', d: `18 variables par donateur, calculées seulement avec les données antérieures à T. Répété pour ${spec.snapshotsMonthsAgo.length} dates.` },
     { t: `Étiquette à ${spec.horizonDays === 90 ? '90 jours' : '6 mois'}`, d: spec.question.replace('Ce donateur', 'Le donateur').replace(' ?', ' ? 1 = oui, 0 = non.') },
-    { t: 'Découpage par donateur', d: '60 % entraînement, 20 % validation, 20 % test. Un donateur n\'apparaît que dans un seul jeu.' },
+    { t: 'Découpage par donateur', d: '60 % entraînement, 20 % validation, 20 % test. Un donateur n\'apparaît que dans un seul jeu.' },
     { t: 'Réglage sur la validation', d: 'Régularisation, profondeur et nombre d\'arbres (arrêt précoce), puis choix de l\'algorithme par AUC-PR.' },
-    { t: 'Test unique', d: 'Mesure sur le test avec IC 95 % par bootstrap, puis test temporel : entraîner sur le passé, tester sur les dates récentes.' },
+    { t: 'Test unique', d: 'Mesure sur le test avec IC 95 % par bootstrap, puis test temporel : entraîner sur le passé, tester sur les dates récentes.' },
   ]
   return (
     <Card>
       <div className="flex flex-col gap-6 p-6 2xl:flex-row">
         <div className="2xl:w-60">
-          <span className="grid size-10 place-items-center rounded-xl text-white" style={{ background: MODEL_COLOR[kind] }}>
-            <BrainCircuit className="size-5" />
-          </span>
-          <h2 className="mt-3 text-lg font-semibold text-stone-900">{spec.title}</h2>
+          <h2 className="flex items-center gap-2.5 text-lg font-semibold text-stone-900"><span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: MODEL_COLOR[kind] }} />{spec.title}</h2>
           <p className="mt-1 text-sm text-stone-500">{spec.question}</p>
           <p className="mt-2 text-xs text-stone-400">Action associée : {spec.action}</p>
         </div>
@@ -263,17 +258,17 @@ function Comparison({ report, choice, onChoice }: { report: ExperimentResult | M
   const bestAp = Math.max(...report.evaluations.map((e) => e.ap))
   const rfmAp = report.evaluations.find((e) => e.algorithm === 'rfm')?.ap ?? 0
   return (
-    <Card className="mt-6" title="Comparaison des algorithmes sur le jeu de test" subtitle="AUC-PR : métrique principale quand la cible est rare (0 à 1, le hasard vaut le taux de base). Entre crochets, l'intervalle de confiance à 95 %. Écart vs RFM : bootstrap apparié sur les mêmes donateurs ; significatif si l'intervalle est au-dessus de 0.">
+    <Card className="mt-6" title="Comparaison des algorithmes sur le jeu de test" subtitle="AUC-PR : métrique principale quand la cible est rare (0 à 1, le hasard vaut le taux de base). Entre crochets, l'intervalle de confiance à 95 %. Écart vs RFM : bootstrap apparié sur les mêmes donateurs ; significatif si l'intervalle est au-dessus de 0.">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[1000px] text-sm">
           <thead className="border-b border-stone-100">
             <tr>
               <Th>Algorithme</Th>
-              <Th className="text-right">AUC-PR [IC 95 %]</Th>
-              <Th className="text-right">Écart vs RFM [IC 95 %]</Th>
-              <Th className="text-right">AUC-ROC [IC 95 %]</Th>
+              <Th className="text-right">AUC-PR [IC 95 %]</Th>
+              <Th className="text-right">Écart vs RFM [IC 95 %]</Th>
+              <Th className="text-right">AUC-ROC [IC 95 %]</Th>
               <Th className="text-right">Précision@50</Th>
-              <Th className="text-right">Lift top 10 %</Th>
+              <Th className="text-right">Lift top 10 %</Th>
               <Th className="text-right">Brier</Th>
               {onChoice && <Th className="text-right">Utilisé</Th>}
             </tr>
@@ -344,12 +339,12 @@ function Curves({ evaluations, selected, baseRate }: { evaluations: Evaluation[]
       <div className="h-80 p-4">
         <ResponsiveContainer>
           <LineChart margin={{ left: 0, right: 12, top: 8, bottom: 12 }}>
-            <CartesianGrid stroke="#f0eeec" />
-            <XAxis type="number" dataKey="x" domain={[0, 1]} tickFormatter={pctTick} {...axis} label={{ value: meta.x, position: 'insideBottom', offset: -6, fontSize: 11, fill: '#78716c' }} />
+            <CartesianGrid stroke="#ece7da" />
+            <XAxis type="number" dataKey="x" domain={[0, 1]} tickFormatter={pctTick} {...axis} label={{ value: meta.x, position: 'insideBottom', offset: -6, fontSize: 11, fill: '#646a5f' }} />
             <YAxis type="number" dataKey="y" domain={[0, kind === 'pr' ? 'auto' : 1]} tickFormatter={pctTick} {...axis} width={44} />
-            <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${Math.round(Number(v) * 100)} %`} labelFormatter={(v) => `${meta.x} : ${Math.round(Number(v) * 100)} %`} />
+            <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${Math.round(Number(v) * 100)} %`} labelFormatter={(v) => `${meta.x} : ${Math.round(Number(v) * 100)} %`} />
             <Legend itemSorter={null} wrapperStyle={{ fontSize: 12, paddingTop: 8 }} />
-            <Line data={meta.ref} dataKey="y" name="Hasard" stroke="#d6d3d1" strokeDasharray="4 4" dot={false} isAnimationActive={false} />
+            <Line data={meta.ref} dataKey="y" name="Hasard" stroke="#d9d3c4" strokeDasharray="4 4" dot={false} isAnimationActive={false} />
             {evaluations.map((e) => (
               <Line key={e.algorithm} data={e[kind]} dataKey="y" name={ALGORITHM_LABELS[e.algorithm]} stroke={ALGO_COLOR[e.algorithm]} strokeWidth={e.algorithm === selected ? 2.5 : 1.5} dot={false} isAnimationActive={false} />
             ))}
@@ -374,7 +369,7 @@ function Importance({ report }: { report: ModelReport }) {
             <li key={i.feature} title={`Importance par permutation : −${fx(i.drop, 3)} d'AUC`}>
               <div className="flex justify-between gap-2 text-sm">
                 <span className="text-stone-800">{FEATURE_LABELS[i.feature as keyof Features]}</span>
-                {algo === 'logistic' && <span className={cx('shrink-0 text-xs font-medium', w >= 0 ? 'text-rose-600' : 'text-sky-700')}>{w >= 0 ? '↑ rend plus probable' : '↓ rend moins probable'}</span>}
+                {algo === 'logistic' && <span className={cx('shrink-0 text-xs font-medium', w >= 0 ? 'text-rose-600' : 'text-[#1d4f86]')}>{w >= 0 ? '↑ rend plus probable' : '↓ rend moins probable'}</span>}
               </div>
               <div className="mt-1.5 h-2 rounded-full bg-stone-100">
                 <div className="h-full rounded-full" style={{ width: `${(Math.max(0, i.drop) / max) * 100}%`, background: ALGO_COLOR[algo] }} />
@@ -391,16 +386,16 @@ function Calibration({ evaluation, color }: { evaluation: Evaluation; color: str
   const data = (evaluation.calibration ?? []).map((c) => ({ x: c.predicted, y: c.observed, n: c.n }))
   const max = Math.max(0.05, ...data.map((d) => Math.max(d.x, d.y))) * 1.1
   return (
-    <Card title="Calibration" subtitle="Quand le modèle annonce 30 %, observe-t-on 30 % ? Chaque point est un décile du test ; il doit suivre la diagonale.">
+    <Card title="Calibration" subtitle="Quand le modèle annonce 30 %, observe-t-on 30 % ? Chaque point est un décile du test ; il doit suivre la diagonale.">
       <div className="h-72 p-4">
         <ResponsiveContainer>
           <ScatterChart margin={{ left: 0, right: 12, top: 8, bottom: 12 }}>
-            <CartesianGrid stroke="#f0eeec" />
-            <XAxis type="number" dataKey="x" domain={[0, max]} tickFormatter={pctTick} {...axis} name="Prédit" label={{ value: 'Probabilité prédite', position: 'insideBottom', offset: -6, fontSize: 11, fill: '#78716c' }} />
+            <CartesianGrid stroke="#ece7da" />
+            <XAxis type="number" dataKey="x" domain={[0, max]} tickFormatter={pctTick} {...axis} name="Prédit" label={{ value: 'Probabilité prédite', position: 'insideBottom', offset: -6, fontSize: 11, fill: '#646a5f' }} />
             <YAxis type="number" dataKey="y" domain={[0, max]} tickFormatter={pctTick} {...axis} width={44} name="Observé" />
             <ZAxis dataKey="n" range={[40, 160]} name="Exemples" />
-            <Tooltip contentStyle={tooltipStyle} formatter={(v, n) => (n === 'Exemples' ? v : `${fx((Number(v) * 100), 1)} %`)} />
-            <Scatter data={[{ x: 0, y: 0 }, { x: max, y: max }]} line={{ stroke: '#d6d3d1', strokeDasharray: '4 4' }} shape={() => <g />} isAnimationActive={false} />
+            <Tooltip contentStyle={tooltipStyle} formatter={(v, n) => (n === 'Exemples' ? v : `${fx((Number(v) * 100), 1)} %`)} />
+            <Scatter data={[{ x: 0, y: 0 }, { x: max, y: max }]} line={{ stroke: '#d9d3c4', strokeDasharray: '4 4' }} shape={() => <g />} isAnimationActive={false} />
             <Scatter data={data} fill={color} isAnimationActive={false} />
           </ScatterChart>
         </ResponsiveContainer>
@@ -445,7 +440,7 @@ function Validation({ report }: { report: ModelReport }) {
 function Fairness({ report }: { report: ExperimentResult }) {
   if (!report.fairness.length) return null
   return (
-    <Card className="mt-6" title="Équité par sous-groupe" subtitle="Le modèle cible-t-il certains groupes plus que d'autres ? Ratio de sélection = part du groupe parmi les 20 % mieux scorés ÷ part du groupe dans la population. Prédit / observé = probabilité moyenne prédite ÷ taux réel (alerte hors de 0,67 à 1,5, requis R6). L'âge et la région ne sont jamais des variables du modèle.">
+    <Card className="mt-6" title="Équité par sous-groupe" subtitle="Le modèle cible-t-il certains groupes plus que d'autres ? Ratio de sélection = part du groupe parmi les 20 % mieux scorés ÷ part du groupe dans la population. Prédit / observé = probabilité moyenne prédite ÷ taux réel (alerte hors de 0,67 à 1,5, requis R6). L'âge et la région ne sont jamais des variables du modèle.">
       <div className="grid grid-cols-1 gap-px bg-stone-100 xl:grid-cols-2">
         {report.fairness.map((f) => (
           <div key={f.by} className="min-w-0 overflow-x-auto bg-white p-5">
@@ -461,7 +456,7 @@ function Fairness({ report }: { report: ExperimentResult }) {
                     <tr key={g.group} className="border-t border-stone-100">
                       <Td className="px-0 text-stone-700">{g.group}</Td>
                       <Td className="text-right tabular-nums text-stone-500">{g.n}</Td>
-                      <Td className="text-right tabular-nums">{fx((g.baseRate * 100), 1)} %</Td>
+                      <Td className="text-right tabular-nums">{fx((g.baseRate * 100), 1)} %</Td>
                       <Td className="text-right tabular-nums">{g.auc !== null ? fx(g.auc, 2) : '–'}</Td>
                       <Td className="text-right tabular-nums text-stone-700">{fx(g.selectionRatio, 2)}</Td>
                       <Td className="text-right">
@@ -491,7 +486,7 @@ const RANGES: Record<keyof Features, { min: number; max: number; step: number; f
   amount12m: { min: 0, max: 2000, step: 10, fmt: (v) => `${v} $` },
   tenureMonths: { min: 0, max: 48, step: 1, fmt: (v) => `${v} mois` },
   failed90d: { min: 0, max: 3, step: 1, fmt: (v) => `${v}` },
-  openRate3m: { min: 0, max: 0.8, step: 0.01, fmt: (v) => `${Math.round(v * 100)} %` },
+  openRate3m: { min: 0, max: 0.8, step: 0.01, fmt: (v) => `${Math.round(v * 100)} %` },
   engagementTrend: { min: -0.4, max: 0.4, step: 0.01, fmt: (v) => `${v > 0 ? '+' : ''}${Math.round(v * 100)} pts` },
   amountTrend: { min: -3, max: 3, step: 0.1, fmt: (v) => fx(v, 1) },
   giftsLifetime: { min: 0, max: 48, step: 1, fmt: (v) => `${v}` },
@@ -555,13 +550,13 @@ function Simulator({ report, kind }: { report: ModelReport; kind: ModelKind }) {
         </div>
         <div className="rounded-2xl bg-brand-900 p-6 text-white">
           <p className="text-sm text-brand-100/80">{MODEL_SPECS[kind].title}</p>
-          <p className="mt-2 font-display text-6xl font-semibold tabular-nums">{Math.round(p * 100)}<span className="text-3xl"> %</span></p>
+          <p className="mt-2 font-display text-6xl tabular-nums">{Math.round(p * 100)}<span className="text-3xl"> %</span></p>
           <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
             <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${p * 100}%` }} />
           </div>
           <p className="mt-2 text-xs text-brand-100/70">En moyenne, sur les donateurs de test : {formatPct(report.baseRate)}</p>
           <div className="mt-6 border-t border-white/10 pt-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-brand-100/60">Ce qui fait monter le score</p>
+            <p className="text-xs font-medium text-white/70">Ce qui fait monter le score</p>
             <ul className="mt-2 space-y-1.5 text-sm">{p < report.baseRate ? <li className="text-brand-100/70">Score sous la moyenne : rien de notable.</li> : reasons.length ? reasons.map((r) => <li key={r.feature}>• {r.text}</li>) : <li className="text-brand-100/70">Rien de notable</li>}</ul>
           </div>
         </div>
@@ -597,7 +592,7 @@ function KddGovernance() {
               <Th>Tâche</Th>
               <Th>Meilleur candidat</Th>
               <Th className="text-right">R1 : AUC-PR vs 2 × taux de base</Th>
-              <Th className="text-right">R2 : écart vs RFM [IC 95 %]</Th>
+              <Th className="text-right">R2 : écart vs RFM [IC 95 %]</Th>
               <Th className="text-right">Déployable</Th>
             </tr>
           </thead>
@@ -636,7 +631,6 @@ function RealData() {
     <>
       <Card>
         <div className="flex flex-col gap-4 p-6 lg:flex-row lg:items-start">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sky-600 text-white"><Database className="size-5" /></span>
           <div className="text-sm text-stone-600">
             <h2 className="text-lg font-semibold text-stone-900">Testé sur de vrais donateurs (jeu public KDD Cup 1998)</h2>
             <p className="mt-1">
@@ -650,8 +644,8 @@ function RealData() {
 
       <div className="mt-6 rounded-2xl bg-brand-900 p-6 text-white">
         <p className="text-sm text-brand-100/80">En bref</p>
-        <p className="mt-1 font-display text-xl font-semibold leading-snug sm:text-2xl">
-          Sur de vrais donateurs, avec le même budget, cibler les inactifs avec notre méthode rapporte <span className="text-gold">{Math.round((profit.modelTop20.net / profit.rfmTop20.net - 1) * 100)} % de profit en plus</span> que la méthode habituelle.
+        <p className="mt-1 font-display text-xl leading-snug sm:text-2xl">
+          Sur de vrais donateurs, avec le même budget, cibler les inactifs avec notre méthode rapporte <span className="text-gold">{Math.round((profit.modelTop20.net / profit.rfmTop20.net - 1) * 100)} % de profit en plus</span> que la méthode habituelle.
         </p>
         <p className="mt-2 text-sm text-brand-100/80">
           Ce profit vient du classement des inactifs à relancer : il valide la méthode. {reactivationReady ? 'Le modèle de réactivation remplit nos deux conditions.' : <>Mais le modèle de réactivation entraîné sur ces vrais donateurs ne remplit pas <Term k="conditions" light>nos deux conditions</Term> : dans l'application, celui des données de démo reste donc à l'essai.</>}
@@ -663,8 +657,8 @@ function RealData() {
 
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         <Stat label="Envoyer à tout le monde" value={formatMoney(profit.everyone.net)} hint={`profit net sur ${profit.everyone.mailed.toLocaleString('fr-CA')} envois (test), ${fx(profit.cost, 2)} $ US par envoi`} />
-        <Stat label="Budget limité à 20 % : méthode habituelle" value={formatMoney(profit.rfmTop20.net)} hint={`${profit.rfmTop20.mailed.toLocaleString('fr-CA')} envois aux donateurs les mieux classés par cette méthode`} />
-        <Stat label="Budget limité à 20 % : modèle" value={formatMoney(profit.modelTop20.net)} hint={`+${Math.round((profit.modelTop20.net / profit.rfmTop20.net - 1) * 100)} % vs méthode habituelle, avec 5 fois moins d'envois que « tout le monde »`} tone="good" />
+        <Stat label="Budget limité à 20 % : méthode habituelle" value={formatMoney(profit.rfmTop20.net)} hint={`${profit.rfmTop20.mailed.toLocaleString('fr-CA')} envois aux donateurs les mieux classés par cette méthode`} />
+        <Stat label="Budget limité à 20 % : modèle" value={formatMoney(profit.modelTop20.net)} hint={`+${Math.round((profit.modelTop20.net / profit.rfmTop20.net - 1) * 100)} % vs méthode habituelle, avec 5 fois moins d'envois que « tout le monde »`} tone="good" />
       </div>
       <p className="mt-2 text-xs text-stone-500">
         Honnêtement : à gros volume ({profit.modelExpectedValue.mailed.toLocaleString('fr-CA')} envois), le modèle ({formatMoney(profit.modelExpectedValue.net)}) et la méthode habituelle ({formatMoney(profit.rfmSameVolume.net)}) font jeu égal. L'avantage du modèle est de bien choisir les premiers noms, ce qui compte pour une petite équipe. Montants en dollars américains de 1997.
@@ -684,7 +678,7 @@ function RealData() {
             {imp.map((i) => (
               <li key={i.feature}>
                 <div className="flex justify-between text-sm"><span className="text-stone-800">{KDD_LABELS[i.feature] ?? i.feature}</span><span className="text-xs tabular-nums text-stone-500">−{fx(i.drop, 3)} AUC</span></div>
-                <div className="mt-1.5 h-2 rounded-full bg-stone-100"><div className="h-full rounded-full bg-violet-600" style={{ width: `${(Math.max(0, i.drop) / max) * 100}%` }} /></div>
+                <div className="mt-1.5 h-2 rounded-full bg-stone-100"><div className="h-full rounded-full bg-brand-600" style={{ width: `${(Math.max(0, i.drop) / max) * 100}%` }} /></div>
               </li>
             ))}
           </ul>
@@ -695,11 +689,11 @@ function RealData() {
           <div className="h-64 p-4">
             <ResponsiveContainer>
               <LineChart data={r.learningCurve} margin={{ left: 0, right: 12, top: 8, bottom: 12 }}>
-                <CartesianGrid stroke="#f0eeec" />
-                <XAxis dataKey="n" {...axis} tickFormatter={(v) => `${Math.round(v / 1000)} k`} label={{ value: "Donateurs à l'entraînement", position: 'insideBottom', offset: -6, fontSize: 11, fill: '#78716c' }} />
+                <CartesianGrid stroke="#ece7da" />
+                <XAxis dataKey="n" {...axis} tickFormatter={(v) => `${Math.round(v / 1000)} k`} label={{ value: "Donateurs à l'entraînement", position: 'insideBottom', offset: -6, fontSize: 11, fill: '#646a5f' }} />
                 <YAxis {...axis} width={50} domain={['auto', 'auto']} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(v) => fx(Number(v), 4)} />
-                <Line dataKey="ap" name="AUC-PR" stroke="#1f7a4d" strokeWidth={2} />
+                <Line dataKey="ap" name="AUC-PR" stroke="#1c794a" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </div>

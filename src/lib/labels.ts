@@ -2,7 +2,7 @@ import { fx } from './dates.ts'
 import type { ActionType, ModelKind, Segment } from './types.ts'
 
 /** Seuil lisible : « 4,3 % » sous 10 % quand il a une décimale, sinon « 12 % » */
-export const thresholdText = (t: number) => `${fx(t * 100, t < 0.1 && Math.round(t * 1000) % 10 ? 1 : 0)} %`
+export const thresholdText = (t: number) => `${fx(t * 100, t < 0.1 && Math.round(t * 1000) % 10 ? 1 : 0)} %`
 
 export const ACTION_TYPES: ActionType[] = ['churn_prevention', 'upgrade_amount', 'upgrade_one_time', 'upgrade_annual', 'reactivation', 'thank']
 
@@ -33,29 +33,33 @@ export const ACTION_MODEL: Record<ActionType, ModelKind | null> = {
   thank: null,
 }
 
+/*
+ * Pastilles des cinq listes (mêmes teintes que l'affiche) :
+ * Relancer rouge pâle, Proposer le mensuel bleu, Réactiver vert, Solliciter plus orange, Remercier gris.
+ */
 export const ACTION_TONE: Record<ActionType, string> = {
-  churn_prevention: 'bg-rose-50 text-rose-700 ring-rose-200',
-  upgrade_amount: 'bg-violet-50 text-violet-700 ring-violet-200',
-  upgrade_one_time: 'bg-brand-50 text-brand-700 ring-brand-100',
-  upgrade_annual: 'bg-sky-50 text-sky-700 ring-sky-200',
-  reactivation: 'bg-amber-50 text-amber-800 ring-amber-200',
-  thank: 'bg-pink-50 text-pink-700 ring-pink-200',
+  churn_prevention: 'bg-[#f9e7e3] text-rose-700 ring-[#f0cdc5]',
+  upgrade_amount: 'bg-[#fdeee4] text-[#9a3412] ring-[#f5d0b8]',
+  upgrade_one_time: 'bg-[#e8f0fa] text-[#1d4f86] ring-[#c8dbf0]',
+  upgrade_annual: 'bg-[#e8f0fa] text-[#1d4f86] ring-[#c8dbf0]',
+  reactivation: 'bg-brand-50 text-brand-700 ring-brand-100',
+  thank: 'bg-stone-100 text-stone-700 ring-stone-200',
 }
 
 export const ACTION_COLOR: Record<ActionType, string> = {
-  churn_prevention: '#e11d48',
-  upgrade_amount: '#7c3aed',
-  upgrade_one_time: '#1f7a4d',
-  upgrade_annual: '#0284c7',
-  reactivation: '#d97706',
-  thank: '#db2777',
+  churn_prevention: '#c81e45',
+  upgrade_amount: '#c2410c',
+  upgrade_one_time: '#2b6cb0',
+  upgrade_annual: '#2b6cb0',
+  reactivation: '#17663f',
+  thank: '#8f8c80',
 }
 
 export const MODEL_COLOR: Record<ModelKind, string> = {
-  churn: '#e11d48',
-  upgrade: '#7c3aed',
-  conversion: '#1f7a4d',
-  reactivation: '#d97706',
+  churn: '#c81e45',
+  upgrade: '#c2410c',
+  conversion: '#2b6cb0',
+  reactivation: '#17663f',
 }
 
 export const SEGMENT_LABELS: Record<Segment, string> = {
@@ -68,7 +72,7 @@ export const SEGMENT_LABELS: Record<Segment, string> = {
 export const SEGMENT_TONE: Record<Segment, string> = {
   monthly: 'bg-brand-50 text-brand-700 ring-brand-100',
   one_time: 'bg-stone-100 text-stone-700 ring-stone-200',
-  annual: 'bg-sky-50 text-sky-700 ring-sky-200',
+  annual: 'bg-[#e8f0fa] text-[#1d4f86] ring-[#c8dbf0]',
   lapsed: 'bg-stone-50 text-stone-500 ring-stone-200',
 }
 

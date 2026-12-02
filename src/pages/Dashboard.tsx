@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { AlertTriangle, ArrowRight, BrainCircuit, CheckCircle2, HandCoins, Repeat, Sparkles, TrendingUp, Users } from 'lucide-react'
+import { BrainCircuit, CheckCircle2, Sparkles, TrendingUp } from 'lucide-react'
 import { DonorDrawer } from '../components/DonorDrawer.tsx'
 import { TechDetails } from '../components/plain/TechDetails.tsx'
 import { Term } from '../components/plain/Term.tsx'
@@ -35,7 +35,7 @@ function realDonorsVerdict(): boolean {
   return !!sel && sel.ap >= 2 * reac.baseRate && (sel.apDiffVsRfmCI?.[0] ?? -1) > 0
 }
 
-const SEG_COLOR: Record<Segment, string> = { monthly: '#1f7a4d', annual: '#0284c7', one_time: '#f4c95d', lapsed: '#d6d3d1' }
+const SEG_COLOR: Record<Segment, string> = { monthly: '#1c794a', annual: '#2b6cb0', one_time: '#f4c95d', lapsed: '#d9d3c4' }
 
 export default function Dashboard() {
   const { dataset, scores, donorsById, reports, training, trainingStep, campaign } = useStore()
@@ -101,11 +101,14 @@ export default function Dashboard() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Donateurs actifs" value={kpi.active.toLocaleString('fr-CA')} hint={`dont ${kpi.monthly} mensuels`} icon={<Users className="size-4" />} />
-        <Stat label="Dons mensuels récurrents" value={formatMoney(kpi.mrr)} hint={`soit ${formatMoney(kpi.mrr * 12)} par an`} icon={<Repeat className="size-4" />} tone="good" />
-        <Stat label="Dons mensuels à risque" value={formatMoney(kpi.atRisk)} hint="par an, selon la chance que chacun arrête" icon={<AlertTriangle className="size-4" />} tone="bad" />
-        <Link to="/impact" className="block transition-transform hover:-translate-y-0.5">
-          <Stat label="Campagne de 300 contacts" value={formatMoney(kpi.recoverable)} hint={<span className="text-brand-700">récupérés par an si une partie des contactés réagit (hypothèse) : {formatMoney(kpi.vsRfm)} de plus qu'avec la méthode habituelle →</span>} icon={<HandCoins className="size-4" />} tone="gold" />
+        <Stat label="Donateurs actifs" value={kpi.active.toLocaleString('fr-CA')} hint={`dont ${kpi.monthly} mensuels`} />
+        <Stat label="Dons mensuels récurrents" value={formatMoney(kpi.mrr)} hint={`soit ${formatMoney(kpi.mrr * 12)} par an`} />
+        <Stat label="Dons mensuels à risque" value={formatMoney(kpi.atRisk)} hint="par an, selon la chance que chacun arrête" tone="bad" />
+        {/* le chiffre que la page existe pour montrer : mis en avant, comme la statistique de l'affiche */}
+        <Link to="/impact" className="group block h-full rounded-2xl bg-brand-900 p-5 text-white transition-colors hover:bg-[#002917]">
+          <p className="text-sm font-medium text-white/80">Campagne de 300 contacts</p>
+          <p className="mt-3 font-display text-[34px] leading-none tabular-nums text-gold">{formatMoney(kpi.recoverable)}</p>
+          <p className="mt-2.5 text-[13px] leading-5 text-white/85">récupérés par an si une partie des contactés réagit (hypothèse), soit {formatMoney(kpi.vsRfm)} de plus qu'avec la méthode habituelle. <span className="font-semibold text-white underline decoration-white/40 underline-offset-2 group-hover:decoration-white">Voir l'impact</span></p>
         </Link>
       </div>
 
@@ -116,12 +119,12 @@ export default function Dashboard() {
                 (worker) ou sur une capture d'écran, la révélation s'arrêtait vers 70 % de la largeur alors que l'axe continuait. */}
             <ResponsiveContainer>
               <AreaChart data={series} margin={{ left: 4, right: 12, top: 4 }}>
-                <CartesianGrid vertical={false} stroke="#f0eeec" />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#a8a29e' }} tickLine={false} axisLine={false} interval={2} />
-                <YAxis tick={{ fontSize: 11, fill: '#a8a29e' }} tickLine={false} axisLine={false} width={56} tickFormatter={(v) => `${(v / 1000).toLocaleString('fr-CA', { maximumFractionDigits: v < 10000 ? 1 : 0 })} k$`} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e7e5e4', fontSize: 12 }} formatter={(v, n) => [formatMoney(Number(v)), n === 'monthly' ? 'Mensuel' : n === 'annual' ? 'Annuel' : 'Ponctuel']} />
-                <Area type="monotone" dataKey="monthly" stackId="1" isAnimationActive={false} stroke="#1f7a4d" fill="#1f7a4d" fillOpacity={0.85} />
-                <Area type="monotone" dataKey="annual" stackId="1" isAnimationActive={false} stroke="#0284c7" fill="#0284c7" fillOpacity={0.6} />
+                <CartesianGrid vertical={false} stroke="#ece7da" />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#8f8c80' }} tickLine={false} axisLine={false} interval={2} />
+                <YAxis tick={{ fontSize: 11, fill: '#8f8c80' }} tickLine={false} axisLine={false} width={56} tickFormatter={(v) => `${(v / 1000).toLocaleString('fr-CA', { maximumFractionDigits: v < 10000 ? 1 : 0 })} k$`} />
+                <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e2ddd0', fontSize: 12 }} formatter={(v, n) => [formatMoney(Number(v)), n === 'monthly' ? 'Mensuel' : n === 'annual' ? 'Annuel' : 'Ponctuel']} />
+                <Area type="monotone" dataKey="monthly" stackId="1" isAnimationActive={false} stroke="#1c794a" fill="#1c794a" fillOpacity={0.85} />
+                <Area type="monotone" dataKey="annual" stackId="1" isAnimationActive={false} stroke="#2b6cb0" fill="#2b6cb0" fillOpacity={0.6} />
                 <Area type="monotone" dataKey="one_time" stackId="1" isAnimationActive={false} stroke="#f4c95d" fill="#f4c95d" fillOpacity={0.8} />
               </AreaChart>
             </ResponsiveContainer>
@@ -161,10 +164,10 @@ export default function Dashboard() {
               const d = donorsById.get(s.donorId)!
               return (
                 <li key={s.donorId}>
-                  <button onClick={() => setOpen(s.donorId)} className="flex w-full items-center gap-4 px-5 py-3 text-left hover:bg-stone-50">
+                  <button onClick={() => setOpen(s.donorId)} className="flex w-full items-center gap-4 px-5 py-3 text-left transition-colors hover:bg-stone-50">
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-stone-100 text-xs font-semibold text-stone-600">{d.firstName[0]}{d.lastName[0]}</span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-stone-900">{d.firstName} {d.lastName}</p>
+                      <p className="line-clamp-2 break-words text-sm font-medium text-stone-900">{d.firstName} {d.lastName}</p>
                       <p className="mt-1 sm:hidden"><Badge className={ACTION_TONE[s.action!]}>{ACTION_LABELS[s.action!]}</Badge></p>
                       <p className="hidden truncate text-xs text-stone-500 sm:block">{s.reasons.map((r) => r.text).join(' · ')}</p>
                     </div>
@@ -179,12 +182,12 @@ export default function Dashboard() {
           </ul>
         </Card>
 
-        <Card title="Actions recommandées" subtitle="Les listes de la semaine et les dons espérés sur un an" action={<Link to="/automatisations" className="shrink-0 text-sm font-medium text-brand-600 hover:text-brand-700">Régler les listes</Link>}>
+        <Card className="overflow-hidden" title="Actions recommandées" subtitle="Les listes de la semaine et les dons espérés sur un an" action={<Link to="/automatisations" className="shrink-0 text-sm font-medium text-brand-600 hover:text-brand-700">Régler les listes</Link>}>
           <ul className="divide-y divide-stone-100">
             {byAction.filter(({ count }) => count > 0).map(({ type, count, value }) => (
               <li key={type}>
-                <Link to={`/recommandations?type=${type}`} className="flex items-center gap-3 px-5 py-3 hover:bg-stone-50">
-                  <span className="h-8 w-1 rounded-full" style={{ background: ACTION_COLOR[type] }} />
+                <Link to={`/recommandations?type=${type}`} className="flex items-start gap-3 px-5 py-3 transition-colors hover:bg-stone-50">
+                  <span aria-hidden className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ background: ACTION_COLOR[type] }} />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium text-stone-900">{ACTION_LABELS[type]}</p>
                     <p className="truncate text-xs text-stone-500">{ACTION_DESCRIPTIONS[type]}</p>
@@ -236,7 +239,7 @@ export default function Dashboard() {
                     <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800" title="Utilisé à titre d'essai : sur de vrais donateurs (KDD 98), un modèle de réactivation ne remplit pas encore nos deux conditions">À l'essai</span>
                   )}
                 </p>
-                <p className="mt-1 text-2xl font-semibold tabular-nums text-stone-900">{t ? `×${t}` : '–'}</p>
+                <p className="mt-2 font-display text-[32px] leading-none tabular-nums text-brand-600">{t ? `×${t}` : '–'}</p>
                 <p className="mt-1 text-[13px] leading-snug text-stone-600">
                   {!r ? 'En attente des données.' : fallback && !r.deployedAuto
                     ? <>Choix manuel : la méthode habituelle classe cette liste.</>
@@ -249,8 +252,8 @@ export default function Dashboard() {
                 {k === 'reactivation' && r && !fallback && !reacReal && (
                   <p className="mt-2 text-[12px] leading-snug text-amber-800">Utilisé à titre d'essai : sur de vrais donateurs, ce modèle n'a pas encore fait ses preuves.</p>
                 )}
-                {r && ev && rfm && !fallback && <p className="mt-2 text-[12px] leading-snug text-stone-500">×{t} sur toute la liste. Sur les 50 premiers noms : {Math.round(ev.p50 * 100)} % de vrais cas, contre {Math.round(rfm.p50 * 100)} % avec la méthode habituelle.</p>}
-                {r && k !== 'reactivation' && <p className="mt-1 text-[12px] leading-snug text-stone-500">Testé sur nos donateurs fictifs.</p>}
+                {r && ev && rfm && !fallback && <p className="mt-2 text-[12px] leading-snug text-stone-500">×{t} sur toute la liste. Sur les 50 premiers noms : {Math.round(ev.p50 * 100)} % de vrais cas, contre {Math.round(rfm.p50 * 100)} % avec la méthode habituelle.</p>}
+                {r && k !== 'reactivation' && <p className="mt-1 text-[12px] leading-snug text-stone-500">{dataset.source === 'demo' ? 'Testé sur nos donateurs fictifs.' : 'Testé sur une partie de vos donateurs, gardée pour le test.'}</p>}
                 {r && !fallback && failedAlerts(r).length > 0 && (
                   <p className="mt-1 text-[12px] leading-snug text-stone-500">Point à surveiller : {failedAlerts(r).join(', ')}. Détail dans Modèle IA.</p>
                 )}
@@ -272,7 +275,7 @@ export default function Dashboard() {
                     <p className="mb-1.5 font-medium text-stone-700">{MODEL_SPECS[k].title} · AUC-PR</p>
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2"><span className="w-12 text-stone-500">Modèle</span><div className="h-2 flex-1 rounded-full bg-stone-100"><div className="h-full rounded-full bg-brand-500" style={{ width: `${((ev?.ap ?? 0) / max) * 100}%` }} /></div><span className="w-10 text-right tabular-nums">{fx(ev?.ap, 2) ?? '–'}</span></div>
-                      <div className="flex items-center gap-2"><span className="w-12 text-stone-500">RFM</span><div className="h-2 flex-1 rounded-full bg-stone-100"><div className="h-full rounded-full bg-stone-400" style={{ width: `${((rfm?.ap ?? 0) / max) * 100}%` }} /></div><span className="w-10 text-right tabular-nums">{fx(rfm?.ap, 2) ?? '–'}</span></div>
+                      <div className="flex items-center gap-2"><span className="w-12 text-stone-500">RFM</span><div className="h-2 flex-1 rounded-full bg-stone-100"><div className="h-full rounded-full bg-[#b5ca91]" style={{ width: `${((rfm?.ap ?? 0) / max) * 100}%` }} /></div><span className="w-10 text-right tabular-nums">{fx(rfm?.ap, 2) ?? '–'}</span></div>
                     </div>
                   </div>
                 )
@@ -289,14 +292,14 @@ export default function Dashboard() {
         </div>
       </Card>
 
-      <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-brand-900 px-6 py-5 text-white sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-brand-900 px-6 py-5 text-white sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <Sparkles className="size-5 shrink-0 text-gold" />
+          <Sparkles className="size-5 shrink-0 text-gold" aria-hidden />
           <p className="text-sm"><b>{kpi.draftable} brouillon{kpi.draftable > 1 ? 's' : ''} de courriel{kpi.draftable > 1 ? 's' : ''}</b> {kpi.draftable > 1 ? 'peuvent être préparés' : 'peut être préparé'} en un clic{kpi.actions > kpi.draftable ? ` (${kpi.actions - kpi.draftable} autre${kpi.actions - kpi.draftable > 1 ? 's' : ''} donateur${kpi.actions - kpi.draftable > 1 ? 's' : ''} déjà traité${kpi.actions - kpi.draftable > 1 ? 's' : ''} ou sans consentement courriel)` : ''}. Chaque envoi reste validé par l'équipe.</p>
         </div>
         <div className="flex gap-2">
-          <Link to="/impact" className="flex items-center gap-1 rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/15"><TrendingUp className="size-4" /> Impact</Link>
-          <Link to="/recommandations" className="flex items-center gap-1 rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-brand-900 hover:brightness-95">Recommandations <ArrowRight className="size-4" /></Link>
+          <Link to="/impact" className="flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg bg-white/10 px-4 text-sm font-semibold transition-colors hover:bg-white/15"><TrendingUp className="size-4" /> Impact</Link>
+          <Link to="/recommandations" className="flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg bg-gold px-4 text-sm font-semibold text-brand-900 transition-colors hover:bg-[#ecbd45]">Voir les recommandations</Link>
         </div>
       </div>
 

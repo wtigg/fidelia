@@ -121,7 +121,7 @@ export function importCsv(donorsCsv: string, donationsCsv: string, engagementCsv
   donations.sort((a, b) => a.date.localeCompare(b.date))
   if (!donations.length)
     throw new Error(
-      `Aucun don lisible : colonnes attendues donor_id, date, amount, kind, status${rejected ? ` (${rejected} ligne(s) écartée(s) : dates au format AAAA-MM-JJ)` : ''}`,
+      `Aucun don lisible dans le fichier des dons. Vérifiez qu'il contient les colonnes donor_id, date, amount, kind et status${rejected ? ` (${rejected} ligne(s) écartée(s) : dates au format AAAA-MM-JJ)` : ''}`,
     )
   if (rejected) console.warn(`${rejected} don(s) écarté(s) : dates au format AAAA-MM-JJ`)
 

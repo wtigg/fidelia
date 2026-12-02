@@ -16,7 +16,7 @@ export interface Requirement {
 /** Les requis évaluent le meilleur modèle d'IA candidat (choisi sur la validation), pas la règle de repli */
 const sel = (r: ModelReport) => r.evaluations.find((e) => e.algorithm === r.selected) as Evaluation
 const rfm = (r: ModelReport) => r.evaluations.find((e) => e.algorithm === 'rfm') as Evaluation
-const pct = (v: number) => `${fx(v * 100, 1)} %`
+const pct = (v: number) => `${fx(v * 100, 1)} %`
 
 export const REQUIREMENTS: Requirement[] = [
   {
@@ -27,7 +27,7 @@ export const REQUIREMENTS: Requirement[] = [
   },
   {
     id: 'R2',
-    label: 'Mieux que la règle RFM : écart d\'AUC-PR > 0 avec 95 % de confiance (bootstrap apparié)',
+    label: 'Mieux que la règle RFM : écart d\'AUC-PR > 0 avec 95 % de confiance (bootstrap apparié)',
     why: "L'IA n'est justifiée que si elle bat la méthode traditionnelle des collecteurs de fonds, de façon statistiquement significative.",
     check: (r) => {
       const ci = sel(r).apDiffVsRfmCI
