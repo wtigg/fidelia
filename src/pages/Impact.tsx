@@ -1,6 +1,6 @@
 import { useMemo, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, LabelList, CartesianGrid, Cell, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { FlaskConical, HandCoins, Info, Lightbulb, Scale, ShieldCheck, Users } from 'lucide-react'
 import { Card, PageHeader, Stat } from '../components/ui.tsx'
 import { TechDetails, WrapTabs } from '../components/plain/TechDetails.tsx'
@@ -35,6 +35,14 @@ function WrapTick({ x, y, payload, width = 360, visibleTicksCount = 4 }: { x?: n
       {lines.map((l, i) => <tspan key={i} x={x} dy={i === 0 ? 10 : 13}>{l}</tspan>)}
     </text>
   )
+}
+
+
+/** Montant au-dessus d'une barre, sur une seule ligne */
+function BarValue(props: { x?: unknown; y?: unknown; width?: unknown; value?: unknown }) {
+  const x = Number(props.x ?? 0) + Number(props.width ?? 0) / 2
+  const y = Number(props.y ?? 0) - 5
+  return <text x={x} y={y} textAnchor="middle" fontSize={10} fill="#646a5f">{`${Math.round(Number(props.value ?? 0)).toLocaleString('fr-CA')}\u00a0$`}</text>
 }
 
 export default function Impact() {
@@ -169,7 +177,7 @@ export default function Impact() {
           </Card>
 
           <Card className="overflow-hidden" title="Détail par action" subtitle="Dons récupérés estimés par an, à effort égal, si l'effet supposé se vérifie">
-            <div className="h-64 p-4">
+            <div className="h-72 p-4">
               <ResponsiveContainer>
                 <BarChart data={byKind} margin={{ left: 0, right: 8, top: 8 }}>
                   <CartesianGrid vertical={false} stroke="#ece7da" />
@@ -177,9 +185,9 @@ export default function Impact() {
                   <YAxis {...axis} tickLine={false} axisLine={false} width={56} tickFormatter={kTick} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(v) => formatMoney(Number(v))} />
                   <Legend itemSorter={null} formatter={legendText} wrapperStyle={{ fontSize: 12 }} />
-                  <Bar isAnimationActive={false} dataKey="Au hasard" fill="#d9d3c4" radius={[4, 4, 0, 0]} />
-                  <Bar isAnimationActive={false} dataKey="Méthode habituelle" fill="#b5ca91" radius={[4, 4, 0, 0]} />
-                  <Bar isAnimationActive={false} dataKey="Fidélia" fill="#1c794a" radius={[4, 4, 0, 0]} />
+                  <Bar isAnimationActive={false} dataKey="Au hasard" fill="#d9d3c4" radius={[4, 4, 0, 0]} minPointSize={2}><LabelList dataKey="Au hasard" content={BarValue} /></Bar>
+                  <Bar isAnimationActive={false} dataKey="Méthode habituelle" fill="#b5ca91" radius={[4, 4, 0, 0]} minPointSize={2}><LabelList dataKey="Méthode habituelle" content={BarValue} /></Bar>
+                  <Bar isAnimationActive={false} dataKey="Fidélia" fill="#1c794a" radius={[4, 4, 0, 0]} minPointSize={2}><LabelList dataKey="Fidélia" content={BarValue} /></Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -208,7 +216,7 @@ export default function Impact() {
                 <YAxis {...axis} width={44} domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${Math.round(Number(v) * 100)} %`} labelFormatter={(v) => `${v} % contactés`} />
                 <Legend itemSorter={null} formatter={legendText} wrapperStyle={{ fontSize: 12, paddingTop: 8 }} />
-                <Line dataKey="Au hasard" stroke="#d9d3c4" strokeDasharray="4 4" dot={false} isAnimationActive={false} />
+                <Line dataKey="Au hasard" stroke="#9c9586" strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
                 <Line dataKey="Méthode habituelle" stroke="#8aa65e" strokeWidth={2} dot={false} isAnimationActive={false} />
                 <Line dataKey="Fidélia" stroke="#1c794a" strokeWidth={2.5} dot={false} isAnimationActive={false} />
               </LineChart>

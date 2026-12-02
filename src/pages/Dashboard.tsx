@@ -182,7 +182,7 @@ export default function Dashboard() {
           </ul>
         </Card>
 
-        <Card className="overflow-hidden" title="Actions recommandées" subtitle="Les listes de la semaine et les dons espérés sur un an" action={<Link to="/automatisations" className="shrink-0 text-sm font-medium text-brand-600 hover:text-brand-700">Régler les listes</Link>}>
+        <Card className="overflow-hidden" title={<span className="whitespace-nowrap">Actions recommandées</span>} subtitle="Les listes de la semaine et les dons espérés sur un an" action={<Link to="/automatisations" className="shrink-0 text-sm font-medium text-brand-600 hover:text-brand-700">Régler les listes</Link>}>
           <ul className="divide-y divide-stone-100">
             {byAction.filter(({ count }) => count > 0).map(({ type, count, value }) => (
               <li key={type}>
