@@ -66,10 +66,10 @@ export function Layout({ children }: { children: ReactNode }) {
   )
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-brand-600 px-3 py-5 text-white">
+    <div className="flex h-full flex-col bg-brand-900 px-3 py-5 text-white">
       <div className="mb-7 flex items-center gap-2.5 px-3">
         <Logo className="size-8" />
-        <span className="font-display text-[22px] leading-none">Fidélia</span>
+        <span className="font-display text-[24px] leading-none">Fidélia</span>
       </div>
       {nav}
       <button
@@ -82,7 +82,7 @@ export function Layout({ children }: { children: ReactNode }) {
       >
         <PlayCircle className="size-4 shrink-0" strokeWidth={1.75} /> Visite guidée
       </button>
-      <div className="mt-auto rounded-xl bg-black/10 p-3 text-xs leading-5 text-white/75">
+      <div className="mt-auto rounded-xl bg-white/[0.06] p-3 text-xs leading-5 text-white/75">
         <p className="font-medium text-white">{ORG_NAME}</p>
         <p className="mt-0.5">{dataset.donors.length.toLocaleString('fr-CA')} donateurs · {dataset.source === 'demo' ? 'données de démo' : dataset.source === 'csv' ? 'fichier importé' : 'base en ligne'}</p>
         <p className="mt-0.5">Données au {formatDate(dataset.refDate)}</p>
@@ -104,7 +104,7 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen lg:pl-64">
       <aside className="fixed inset-y-0 left-0 hidden w-64 lg:block">{sidebar}</aside>
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-stone-200 bg-stone-50 px-4 py-3 lg:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-stone-200 bg-white px-4 py-3 lg:hidden">
         <span className="flex items-center gap-2"><Logo className="size-7" /><span className="font-display text-lg leading-none text-brand-900">Fidélia</span></span>
         <button onClick={() => setOpen(true)} aria-label="Menu" aria-expanded={open} className="rounded-lg p-2 text-stone-600 hover:bg-stone-100">
           <Menu className="size-5" />

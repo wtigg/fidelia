@@ -57,7 +57,7 @@ export default function Campaigns() {
         }
       />
 
-      <div className="mb-4 flex items-start gap-2 rounded-xl border border-[#f1dfa6] bg-gold-50 px-4 py-3 text-sm leading-6 text-stone-800">
+      <div className="mb-4 flex items-start gap-2 rounded-xl border border-stone-200 bg-cream px-4 py-3 text-sm leading-6 text-stone-800">
         <Info className="mt-0.5 size-4 shrink-0" />
         Envoi simulé : aucun courriel ne part réellement dans le prototype. En production : fournisseur d'envoi (Brevo, Mailchimp…) et suivi des ouvertures.
         Fidélia met de côté environ 10 % des donateurs ciblés (tirage par donateur) : ils ne sont jamais contactés. Comparer leurs dons à ceux des contactés mesure l'effet réel des courriels.

@@ -50,8 +50,8 @@ export default function Impact() {
   const churnLine = lines.find((l) => l.kind === 'churn')
   const bars = [
     { name: 'Au hasard', value: totals.random, color: '#d9d3c4' },
-    { name: 'Méthode habituelle', value: totals.rfm, color: '#8f8c80' },
-    { name: 'Fidélia', value: totals.model, color: '#1f7a4d' },
+    { name: 'Méthode habituelle', value: totals.rfm, color: '#b5ca91' },
+    { name: 'Fidélia', value: totals.model, color: '#1c794a' },
   ]
   const byKind = lines.map((l) => ({ name: MODEL_SPECS[l.kind].action, 'Au hasard': Math.round(l.random), 'Méthode habituelle': Math.round(l.rfm), Fidélia: Math.round(l.model) }))
 
@@ -178,8 +178,8 @@ export default function Impact() {
                   <Tooltip contentStyle={tooltipStyle} formatter={(v) => formatMoney(Number(v))} />
                   <Legend itemSorter={null} formatter={legendText} wrapperStyle={{ fontSize: 12 }} />
                   <Bar isAnimationActive={false} dataKey="Au hasard" fill="#d9d3c4" radius={[4, 4, 0, 0]} />
-                  <Bar isAnimationActive={false} dataKey="Méthode habituelle" fill="#8f8c80" radius={[4, 4, 0, 0]} />
-                  <Bar isAnimationActive={false} dataKey="Fidélia" fill="#1f7a4d" radius={[4, 4, 0, 0]} />
+                  <Bar isAnimationActive={false} dataKey="Méthode habituelle" fill="#b5ca91" radius={[4, 4, 0, 0]} />
+                  <Bar isAnimationActive={false} dataKey="Fidélia" fill="#1c794a" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -209,8 +209,8 @@ export default function Impact() {
                 <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${Math.round(Number(v) * 100)} %`} labelFormatter={(v) => `${v} % contactés`} />
                 <Legend itemSorter={null} formatter={legendText} wrapperStyle={{ fontSize: 12, paddingTop: 8 }} />
                 <Line dataKey="Au hasard" stroke="#d9d3c4" strokeDasharray="4 4" dot={false} isAnimationActive={false} />
-                <Line dataKey="Méthode habituelle" stroke="#8f8c80" strokeWidth={2} dot={false} isAnimationActive={false} />
-                <Line dataKey="Fidélia" stroke="#1f7a4d" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+                <Line dataKey="Méthode habituelle" stroke="#8aa65e" strokeWidth={2} dot={false} isAnimationActive={false} />
+                <Line dataKey="Fidélia" stroke="#1c794a" strokeWidth={2.5} dot={false} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -250,7 +250,7 @@ export default function Impact() {
       </div>
 
       <section className="mt-6 rounded-2xl bg-gold p-5 sm:p-6">
-        <h2 className="flex items-center gap-2 text-base font-semibold text-brand-900"><Lightbulb className="size-4" aria-hidden />Pourquoi ce problème compte</h2>
+        <h2 className="flex items-center gap-2 font-display text-lg text-brand-900"><Lightbulb className="size-4" aria-hidden />Pourquoi ce problème compte</h2>
         <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
           <li className="rounded-xl bg-white p-4">
             <p className="font-display text-4xl text-brand-600">53 %</p>

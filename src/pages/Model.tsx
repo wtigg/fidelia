@@ -15,7 +15,7 @@ import { ALGORITHM_LABELS, MODEL_KINDS, MODEL_SPECS, explain, governanceDecision
 import { useStore, type AlgoChoice } from '../state/store.tsx'
 import kdd from '../data/kdd98.json'
 
-const ALGO_COLOR: Record<Algorithm, string> = { logistic: '#2b6cb0', gbdt: '#17663f', ensemble: '#c2410c', rfm: '#8f8c80' }
+const ALGO_COLOR: Record<Algorithm, string> = { logistic: '#2b6cb0', gbdt: '#17663f', ensemble: '#c2410c', rfm: '#8aa65e' }
 const tooltipStyle = { borderRadius: 12, border: '1px solid #e2ddd0', fontSize: 12 }
 const axis = { tick: { fontSize: 11, fill: '#8f8c80' } }
 const pctTick = (v: number) => `${Math.round(v * 100)}%`
@@ -99,7 +99,7 @@ function ModelDetail({ report, kind, choice, onChoice, trainMs }: { report: Mode
             <span aria-hidden className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ background: MODEL_COLOR[kind] }} />
             <div className="min-w-0">
               <p className="text-sm text-stone-500">{MODEL_SPECS[kind].question}</p>
-              <h2 className="mt-1 text-xl font-bold leading-snug tracking-[-0.02em] text-stone-900 sm:text-2xl">
+              <h2 className="mt-1 font-display text-xl leading-snug text-stone-900 sm:text-2xl">
                 {fallback && manual
                   ? <>Choix manuel : la méthode habituelle classe cette liste, le modèle n'est pas utilisé.</>
                   : fallback
@@ -644,7 +644,7 @@ function RealData() {
 
       <div className="mt-6 rounded-2xl bg-brand-900 p-6 text-white">
         <p className="text-sm text-brand-100/80">En bref</p>
-        <p className="mt-1 text-xl font-bold leading-snug tracking-[-0.02em] sm:text-2xl">
+        <p className="mt-1 font-display text-xl leading-snug sm:text-2xl">
           Sur de vrais donateurs, avec le même budget, cibler les inactifs avec notre méthode rapporte <span className="text-gold">{Math.round((profit.modelTop20.net / profit.rfmTop20.net - 1) * 100)} % de profit en plus</span> que la méthode habituelle.
         </p>
         <p className="mt-2 text-sm text-brand-100/80">
@@ -693,7 +693,7 @@ function RealData() {
                 <XAxis dataKey="n" {...axis} tickFormatter={(v) => `${Math.round(v / 1000)} k`} label={{ value: "Donateurs à l'entraînement", position: 'insideBottom', offset: -6, fontSize: 11, fill: '#646a5f' }} />
                 <YAxis {...axis} width={50} domain={['auto', 'auto']} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(v) => fx(Number(v), 4)} />
-                <Line dataKey="ap" name="AUC-PR" stroke="#1f7a4d" strokeWidth={2} />
+                <Line dataKey="ap" name="AUC-PR" stroke="#1c794a" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </div>

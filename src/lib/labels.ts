@@ -38,7 +38,7 @@ export const ACTION_MODEL: Record<ActionType, ModelKind | null> = {
  * Relancer rouge pâle, Proposer le mensuel bleu, Réactiver vert, Solliciter plus orange, Remercier gris.
  */
 export const ACTION_TONE: Record<ActionType, string> = {
-  churn_prevention: 'bg-rose-50 text-rose-700 ring-rose-200',
+  churn_prevention: 'bg-[#f9e7e3] text-rose-700 ring-[#f0cdc5]',
   upgrade_amount: 'bg-[#fdeee4] text-[#9a3412] ring-[#f5d0b8]',
   upgrade_one_time: 'bg-[#e8f0fa] text-[#1d4f86] ring-[#c8dbf0]',
   upgrade_annual: 'bg-[#e8f0fa] text-[#1d4f86] ring-[#c8dbf0]',

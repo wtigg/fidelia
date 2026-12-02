@@ -170,7 +170,7 @@ export function DonorDrawer({ donorId, onClose }: { donorId: string | null; onCl
                   contentStyle={{ borderRadius: 12, border: '1px solid #e2ddd0', fontSize: 12 }}
                   formatter={(v, name) => [name === 'open' ? `${v} %` : `${v} $`, name === 'paid' ? 'Don' : name === 'failed' ? 'Échec de paiement' : 'Ouverture des courriels']}
                 />
-                <Bar yAxisId="eur" dataKey="paid" stackId="a" fill="#1f7a4d" radius={[3, 3, 0, 0]} />
+                <Bar yAxisId="eur" dataKey="paid" stackId="a" fill="#1c794a" radius={[3, 3, 0, 0]} />
                 <Bar yAxisId="eur" dataKey="failed" stackId="a" fill="#c81e45" radius={[3, 3, 0, 0]} />
                 <Line yAxisId="pct" dataKey="open" stroke="#e0ad2c" strokeWidth={2} dot={false} connectNulls />
               </ComposedChart>

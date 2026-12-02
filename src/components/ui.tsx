@@ -18,7 +18,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="font-display text-[32px] leading-tight text-stone-900">{title}</h1>
+        <h1 className="font-display text-[34px] leading-tight text-stone-900">{title}</h1>
         {subtitle && <p className="mt-2 max-w-2xl text-[15px] leading-6 text-stone-600">{subtitle}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">{actions}</div>}
@@ -32,7 +32,7 @@ export function Card({ children, className, title, subtitle, action, id }: { chi
       {title && (
         <header className="flex flex-col gap-2 border-b border-stone-100 px-5 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold tracking-[-0.01em] text-stone-900">{title}</h2>
+            <h2 className="titre-barre font-display text-[18px] leading-snug text-stone-900">{title}</h2>
             {subtitle && <p className="mt-1 text-sm leading-5 text-stone-500">{subtitle}</p>}
           </div>
           {action}
@@ -49,7 +49,7 @@ export function Stat({ label, value, hint, tone = 'default' }: { label: string; 
   return (
     <div className="h-full rounded-2xl border border-stone-200 bg-white p-5">
       <p className="text-sm font-medium text-stone-600">{label}</p>
-      <p className={cx('mt-3 text-[30px] font-extrabold leading-none tracking-[-0.03em] tabular-nums', valueCls)}>{value}</p>
+      <p className={cx('mt-3 font-display text-[32px] leading-none', valueCls)}>{value}</p>
       {hint && <p className="mt-2.5 text-[13px] leading-5 text-stone-500">{hint}</p>}
     </div>
   )
@@ -72,7 +72,7 @@ export function Button({ variant = 'secondary', size = 'md', className, ...rest 
 }
 
 /** Barre de probabilité colorée selon l'intensité */
-export function ProbBar({ value, color = '#1f7a4d', width = 'w-24', word }: { value: number; color?: string; width?: string; word?: string }) {
+export function ProbBar({ value, color = '#1c794a', width = 'w-24', word }: { value: number; color?: string; width?: string; word?: string }) {
   return (
     <div className="flex items-center gap-2">
       <div className={cx('h-1.5 shrink-0 overflow-hidden rounded-full bg-stone-100', width)}>
