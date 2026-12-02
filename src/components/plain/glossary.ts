@@ -41,7 +41,7 @@ export const GLOSSARY = {
     def: 'La part des donateurs pour qui la situation arrive vraiment. C’est le score qu’on obtiendrait en choisissant au hasard.',
   },
   ic: {
-    term: 'Intervalle de confiance (IC 95 %)',
+    term: 'Intervalle de confiance (IC 95 %)',
     def: 'La fourchette dans laquelle le vrai résultat se trouve presque sûrement. Calculée en rejouant le test des centaines de fois (bootstrap).',
   },
   brier: {

@@ -29,6 +29,8 @@ export default function Campaigns() {
   const score = item ? scoresById.get(item.donorId) : undefined
   const why = item?.type === 'thank' ? (score?.thankReason ? [score.thankReason] : []) : (score?.reasons.slice(0, 3).map((r) => r.text) ?? [])
   const approved = groups.todo.filter((c) => c.status === 'approved')
+  // un courriel approuvé puis vidé ne part pas : le compteur du bouton ne le compte pas
+  const sendable = approved.filter((c) => c.subject.trim().length > 0 && c.body.trim().length > 0)
   // un courriel sans objet ou sans message ne peut être ni approuvé ni envoyé
   const complete = (c: CampaignItem) => c.subject.trim().length > 0 && c.body.trim().length > 0
   const empty = item ? !complete(item) : false
@@ -48,17 +50,17 @@ export default function Campaigns() {
             <Button variant="secondary" disabled={!groups.todo.length} onClick={() => { const n = groups.todo.filter((c) => c.status === 'draft' && complete(c)).length; if (n > 1 && !confirm(`Approuver ${n} courriels d'un coup ? Pensez à en relire quelques-uns avant l'envoi.`)) return; groups.todo.filter(complete).forEach((c) => updateItem(c.id, { status: 'approved' })) }}>
               <CheckCheck className="size-4" /> Tout approuver
             </Button>
-            <Button variant="primary" disabled={!approved.length} onClick={() => sendItems(approved.filter(complete).map((c) => c.id))}>
-              <Send className="size-4" /> Envoyer les approuvés ({approved.length})
+            <Button variant="primary" disabled={!sendable.length} onClick={() => sendItems(sendable.map((c) => c.id))}>
+              <Send className="size-4" /> Envoyer les approuvés ({sendable.length})
             </Button>
           </>
         }
       />
 
-      <div className="mb-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <div className="mb-4 flex items-start gap-2 rounded-xl border border-[#f1dfa6] bg-gold-50 px-4 py-3 text-sm leading-6 text-stone-800">
         <Info className="mt-0.5 size-4 shrink-0" />
         Envoi simulé : aucun courriel ne part réellement dans le prototype. En production : fournisseur d'envoi (Brevo, Mailchimp…) et suivi des ouvertures.
-        Fidélia met de côté environ 10 % des donateurs ciblés (tirage par donateur) : ils ne sont jamais contactés. Comparer leurs dons à ceux des contactés mesure l'effet réel des courriels.
+        Fidélia met de côté environ 10 % des donateurs ciblés (tirage par donateur) : ils ne sont jamais contactés. Comparer leurs dons à ceux des contactés mesure l'effet réel des courriels.
       </div>
 
       <div className="mb-4">
@@ -129,9 +131,9 @@ export default function Campaigns() {
                 )}
               </div>
               <div className="space-y-4 p-6">
-                {item.status === 'control' && <p className="rounded-lg bg-stone-100 px-3 py-2 text-sm text-stone-700">Ce courriel ne partira pas : ce donateur fait partie des donateurs mis de côté (environ 10 %) pour mesurer. Ses dons serviront de comparaison avec ceux des donateurs contactés.</p>}
+                {item.status === 'control' && <p className="rounded-lg bg-stone-100 px-3 py-2 text-sm text-stone-700">Ce courriel ne partira pas : ce donateur fait partie des donateurs mis de côté (environ 10 %) pour mesurer. Ses dons serviront de comparaison avec ceux des donateurs contactés.</p>}
                 <label className="block">
-                  <span className="text-xs font-medium uppercase tracking-wide text-stone-400">Objet</span>
+                  <span className="text-sm font-medium text-stone-700">Objet</span>
                   <input
                     value={item.subject}
                     disabled={item.status === 'sent' || item.status === 'control'}
@@ -140,7 +142,7 @@ export default function Campaigns() {
                   />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-medium uppercase tracking-wide text-stone-400">Message</span>
+                  <span className="text-sm font-medium text-stone-700">Message</span>
                   <textarea
                     value={item.body}
                     disabled={item.status === 'sent' || item.status === 'control'}
@@ -157,7 +159,7 @@ export default function Campaigns() {
                         <X className="size-4" /> Ignorer
                       </Button>
                     )}
-                    {empty && <p className="mr-auto self-center text-sm text-rose-700">Objet ou message vide : complétez-le avant d'envoyer.</p>}
+                    {empty && <p role="alert" className="w-full text-sm text-rose-700 sm:order-first sm:mr-auto sm:w-auto sm:self-center">Objet ou message vide : complétez-le avant d'envoyer.</p>}
                     {item.status === 'draft' && (
                       <Button variant="secondary" disabled={empty} onClick={() => updateItem(item.id, { status: 'approved' })}>
                         <CheckCheck className="size-4" /> Approuver

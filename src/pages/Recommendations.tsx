@@ -94,7 +94,7 @@ export default function Recommendations() {
     <>
       <PageHeader
         title="Recommandations"
-        subtitle="Qui relancer, à qui proposer le mensuel, qui solliciter davantage, qui remercier. Classés par dollars à gagner."
+        subtitle="Qui relancer, à qui proposer le mensuel, qui solliciter davantage et qui remercier, classés par dons espérés sur un an."
         actions={
           <>
             <Link to="/automatisations">
@@ -130,7 +130,7 @@ export default function Recommendations() {
         </div>
         {noConsent > 0 && (
           <p className="text-xs text-stone-500">
-            {noConsent} donateur{noConsent > 1 ? 's' : ''} de cette liste {noConsent > 1 ? "n'ont" : "n'a"} pas consenti aux courriels (« Sans consentement ») : à joindre par téléphone ou par la poste. Lors d'une préparation groupée, environ 10 % des courriels sont mis de côté pour mesurer l'effet.
+            {noConsent} donateur{noConsent > 1 ? 's' : ''} de cette liste {noConsent > 1 ? "n'ont" : "n'a"} pas consenti aux courriels (« Sans consentement ») : à joindre par téléphone ou par la poste. Lors d'une préparation groupée, environ 10 % des courriels sont mis de côté pour mesurer l'effet.
           </p>
         )}
       </div>
@@ -159,7 +159,7 @@ export default function Recommendations() {
                 <li key={s.donorId} className="p-4">
                   <button className="block w-full text-left" onClick={() => setOpen(s.donorId)}>
                     <div className="flex items-start justify-between gap-3">
-                      <p className="font-medium text-stone-900">{d.firstName} {d.lastName}</p>
+                      <p className="min-w-0 break-words font-medium text-stone-900">{d.firstName} {d.lastName}</p>
                       <p className="shrink-0 text-right font-semibold tabular-nums text-stone-900">
                         {s.action === 'thank' ? '' : formatMoney(s.expectedValue)}
                         {s.action !== 'thank' && <span className="block text-[11px] font-normal text-stone-500">espérés sur un an</span>}
@@ -167,7 +167,7 @@ export default function Recommendations() {
                     </div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       <Badge className={ACTION_TONE[s.action!]}>{ACTION_LABELS[s.action!]}</Badge>
-                      {s.action !== 'thank' && <span className="text-xs text-stone-500">{Math.round(s.actionProb * 100)} % {PROB_WORD(s.action)}</span>}
+                      {s.action !== 'thank' && <span className="text-xs text-stone-500">{Math.round(s.actionProb * 100)} % {PROB_WORD(s.action)}</span>}
                     </div>
                     {reason && <p className="mt-1.5 truncate text-sm text-stone-600">{reason}</p>}
                   </button>
@@ -203,7 +203,7 @@ export default function Recommendations() {
                   <Th>Action</Th>
                   <Th>Chance ou risque</Th>
                   <Th>Pourquoi</Th>
-                  <Th className="whitespace-nowrap text-right">Dons espérés (1 an)</Th>
+                  <Th className="text-right">Dons espérés sur un an</Th>
                   <Th className="text-right">Statut</Th>
                 </tr>
               </thead>
@@ -224,7 +224,7 @@ export default function Recommendations() {
                         />
                       </Td>
                       <Td>
-                        <p className="whitespace-nowrap font-medium text-stone-900">{d.firstName} {d.lastName}</p>
+                        <p className="w-40 break-words font-medium text-stone-900">{d.firstName} {d.lastName}</p>
                         <p className="text-xs text-stone-500">
                           {SEGMENT_LABELS[s.segment]}
                           {d.monthlyAmount && s.segment === 'monthly' ? ` · ${d.monthlyAmount} $/mois` : ''}
@@ -234,8 +234,8 @@ export default function Recommendations() {
                       <Td><Badge className={ACTION_TONE[s.action!]}>{ACTION_LABELS[s.action!]}</Badge></Td>
                       <Td>{s.action === 'thank' ? <span className="text-xs text-stone-500">Règle simple</span> : <ProbBar value={s.actionProb} color={ACTION_COLOR[s.action!]} width="w-14" word={PROB_WORD(s.action)} />}</Td>
                       <Td>
-                        <div className="flex flex-col items-start gap-1">
-                          {s.action === 'thank' && <span className="whitespace-nowrap rounded-md bg-pink-50 px-1.5 py-0.5 text-xs text-pink-700">{s.thankReason}</span>}
+                        <div className="flex min-w-[200px] flex-col items-start gap-1">
+                          {s.action === 'thank' && <span className="whitespace-nowrap rounded-md bg-stone-100 px-1.5 py-0.5 text-xs text-stone-700">{s.thankReason}</span>}
                           {s.action !== 'thank' && s.reasons.slice(0, 2).map((r) => (
                             <span key={r.feature} className="rounded-md bg-stone-100 px-1.5 py-0.5 text-xs text-stone-600">{r.text}</span>
                           ))}
@@ -269,7 +269,7 @@ export default function Recommendations() {
       </Card>
 
       {toast && (
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-stone-900 px-4 py-3 text-sm text-white shadow-lg">
+        <div role="status" className="fixed inset-x-4 bottom-6 z-50 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-xl bg-brand-900 px-4 py-3 text-sm text-white shadow-[0_8px_24px_rgba(15,42,28,0.25)]">
           {toast} · <Link to="/campagnes" className="font-medium text-gold underline">Ouvrir</Link>
         </div>
       )}

@@ -201,7 +201,7 @@ export function reasonText(feature: keyof Features, f: Features, high: boolean):
     case 'amount12m': return high ? `A donné ${money(f.amount12m)} sur 12 mois` : `Montants faibles sur 12 mois (${money(f.amount12m)})`
     case 'tenureMonths': return high ? `Fidèle depuis ${f.tenureMonths} mois` : `Donateur récent (${f.tenureMonths} mois)`
     case 'failed90d': return high ? `${f.failed90d} paiement${f.failed90d > 1 ? 's échoués' : ' échoué'} sur 90 jours` : 'Aucun échec de paiement récent'
-    case 'openRate3m': return high ? `Ouvre ${Math.round(f.openRate3m * 100)} % des courriels` : `N'ouvre que ${Math.round(f.openRate3m * 100)} % des courriels`
+    case 'openRate3m': return high ? `Ouvre ${Math.round(f.openRate3m * 100)} % des courriels` : `N'ouvre que ${Math.round(f.openRate3m * 100)} % des courriels`
     case 'engagementTrend': return high ? `Engagement en hausse (${pts(f.engagementTrend)})` : `Engagement en baisse (${pts(f.engagementTrend)})`
     case 'amountTrend': return high ? "Donne plus qu'il y a un an" : "Donne moins qu'il y a un an"
     case 'giftsLifetime': return high ? `${f.giftsLifetime} dons au total` : `Seulement ${f.giftsLifetime} don${f.giftsLifetime > 1 ? 's' : ''} au total`

@@ -73,7 +73,7 @@ export default function Data() {
   }
 
   const fileInput = (key: keyof typeof files, label: string, hint: string, required = true) => (
-    <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-stone-300 bg-stone-50 px-4 py-3 hover:border-brand-500">
+    <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-stone-300 bg-stone-50 px-4 py-3 transition-colors hover:border-brand-500 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-100">
       <FileUp className="size-5 text-stone-400" />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-stone-800">
@@ -81,7 +81,7 @@ export default function Data() {
         </p>
         <p className="break-words text-xs text-stone-500">{files[key]?.name ?? hint}</p>
       </div>
-      <input type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => setFiles({ ...files, [key]: e.target.files?.[0] })} />
+      <input type="file" accept=".csv,text/csv" className="sr-only" onChange={(e) => setFiles({ ...files, [key]: e.target.files?.[0] })} />
     </label>
   )
 
@@ -158,7 +158,7 @@ export default function Data() {
           </div>
         </Card>
 
-        <Card title="Données de démonstration" subtitle="Un OBNL québécois fictif simulé mois par mois sur 4 ans, calibré sur des taux de rétention publiés (environ 43 % des donateurs redonnent l'année suivante).">
+        <Card title="Données de démonstration" subtitle="Un OBNL québécois fictif simulé mois par mois sur 4 ans, calibré sur des taux de rétention publiés (environ 43 % des donateurs redonnent l'année suivante).">
           <div className="space-y-5 p-5">
             <label className="block">
               <div className="flex justify-between text-sm">

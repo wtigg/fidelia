@@ -54,7 +54,7 @@ const TOUR_STEPS: Step[] = [
   {
     to: '/campagnes',
     title: 'Lundi matin : vos courriels',
-    text: () => 'Le brouillon est prêt, sans montant inventé. Relisez, puis « Approuver » et « Envoyer ». Rien ne part sans vous. Lors des envois groupés, environ 10 % des donateurs sont mis de côté exprès, pour mesurer si les courriels rapportent vraiment.',
+    text: () => 'Le brouillon est prêt, sans montant inventé. Relisez, puis « Approuver » et « Envoyer ». Rien ne part sans vous. Lors des envois groupés, environ 10 % des donateurs sont mis de côté exprès, pour mesurer si les courriels rapportent vraiment.',
     left: true,
     focus: 'courriel-actions',
     needsDraft: true,
@@ -146,8 +146,8 @@ export function GuidedTour({ step, onStep }: { step: number | null; onStep: (s: 
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">Visite guidée · {step + 1} sur {TOUR_STEPS.length}</p>
-          <h2 id="tour-title" className="mt-1 font-display text-lg font-semibold text-stone-900">{s.title}</h2>
+          <p className="text-xs font-semibold text-brand-600">Visite guidée, étape {step + 1} sur {TOUR_STEPS.length}</p>
+          <h2 id="tour-title" className="mt-1 font-display text-lg text-stone-900">{s.title}</h2>
         </div>
         <div className="flex">
           <button onClick={() => setCollapsed(true)} aria-label="Replier la bulle" className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-700 sm:hidden">
