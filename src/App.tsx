@@ -36,28 +36,24 @@ const Data = lazyPage(() => import('./pages/Data.tsx'))
 
 function PageLoading() {
   return (
-    <p role="status" className="flex items-center gap-2 py-16 text-sm text-stone-500">
+    // n'apparaît qu'après 0,4 s : quand la page est déjà préchargée, plus de message qui clignote entre deux écrans
+    <p role="status" className="flex items-center gap-2 py-16 text-sm text-stone-500" style={{ animation: 'tour-fade 0.2s ease-out 0.4s both' }}>
       <Loader2 className="size-4 animate-spin" /> Chargement de la page…
     </p>
   )
 }
 
 /** Toutes les pages, préchargées juste après le premier affichage : pendant la visite guidée, plus d'écran
- *  « Chargement de la page… » entre deux étapes, et la démo tient même si le wifi coupe ensuite. */
-const PAGES = [
-  () => import('./pages/Dashboard.tsx'),
-  () => import('./pages/Recommendations.tsx'),
-  () => import('./pages/Impact.tsx'),
-  () => import('./pages/Donors.tsx'),
-  () => import('./pages/Campaigns.tsx'),
-  () => import('./pages/Automations.tsx'),
-  () => import('./pages/Model.tsx'),
-  () => import('./pages/Data.tsx'),
-]
+ *  « Chargement de la page… » entre deux étapes, et la démo tient même si le wifi coupe ensuite.
+ *  On initialise le composant paresseux lui-même (_init) : un simple import() chargeait le fichier, mais React
+ *  suspendait quand même une fois au premier affichage de la page (écran blanc d'une fraction de seconde). */
+const PAGES = [Dashboard, Recommendations, Impact, Donors, Campaigns, Automations, Model, Data] as unknown as { _init: (p: unknown) => unknown; _payload: unknown }[]
 
 export default function App() {
   useEffect(() => {
-    const t = window.setTimeout(() => PAGES.forEach((load) => load().catch(() => {})), 1200)
+    const t = window.setTimeout(() => PAGES.forEach((L) => {
+      try { L._init(L._payload) } catch (p) { if (p && typeof (p as Promise<unknown>).then === 'function') (p as Promise<unknown>).then(undefined, () => {}) }
+    }), 1200)
     return () => window.clearTimeout(t)
   }, [])
   return (

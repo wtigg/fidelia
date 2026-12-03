@@ -156,13 +156,22 @@ function useSpotlight(targets: string[] | null, key: number): Box | null {
         const y = Math.min(...rs.map((r) => r.top))
         const w = Math.max(...rs.map((r) => r.right)) - x
         const h = Math.max(...rs.map((r) => r.bottom)) - y
-        // on attend que la page soit posée (graphiques, fiche) avant de défiler
-        if (!scrolled && performance.now() - t0 > 150) {
+        // on attend que la page soit posée (graphiques, fiche) avant de défiler ; le projecteur ne bouge qu'ensuite,
+        // sinon il suivait la zone pendant le défilement et sortait de l'écran une demi-seconde
+        if (!scrolled) {
+          if (performance.now() - t0 < 150) {
+            raf = requestAnimationFrame(tick)
+            return
+          }
           scrolled = true
           // la fiche est un panneau fixe : rien à faire défiler
           if (els[0].dataset.tour !== 'fiche') {
             const top = isSmall() ? 72 : 36
-            window.scrollTo({ top: Math.max(0, y + window.scrollY - top), behavior: reduced() ? 'auto' : 'smooth' })
+            const dist = Math.abs(y - top)
+            // loin (autre page, bas de page) : saut direct ; proche : glissement doux
+            window.scrollTo({ top: Math.max(0, y + window.scrollY - top), behavior: reduced() || dist > window.innerHeight * 0.6 ? 'auto' : 'smooth' })
+            raf = requestAnimationFrame(tick)
+            return
           }
         }
         setBox((b) => (b && Math.abs(b.x - x) < 0.5 && Math.abs(b.y - y) < 0.5 && Math.abs(b.w - w) < 0.5 && Math.abs(b.h - h) < 0.5 ? b : { x, y, w, h }))
