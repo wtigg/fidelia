@@ -33,6 +33,7 @@ export function DonorDrawer({ donorId, onClose }: { donorId: string | null; onCl
     const start = new Date(dataset.historyStart)
     const months = monthIndex(new Date(dataset.refDate), start)
     const rows = Array.from({ length: months }, (_, m) => ({
+      key: monthFmt.format(addMonths(start, m)),
       label: monthFmt.format(addMonths(start, m)),
       paid: 0,
       failed: 0,
@@ -163,7 +164,7 @@ export function DonorDrawer({ donorId, onClose }: { donorId: string | null; onCl
             <ResponsiveContainer>
               <ComposedChart data={history} margin={{ left: 0, right: 8, top: 4 }}>
                 <CartesianGrid vertical={false} stroke="#ece7da" />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#8f8c80' }} tickLine={false} axisLine={false} interval={3} />
+                <XAxis dataKey="key" tick={{ fontSize: 11, fill: '#8f8c80' }} tickLine={false} axisLine={false} interval={3} />
                 <YAxis yAxisId="eur" tick={{ fontSize: 11, fill: '#8f8c80' }} tickLine={false} axisLine={false} width={44} tickFormatter={(v) => `${v} $`} />
                 <YAxis yAxisId="pct" orientation="right" domain={[0, 100]} width={48} tick={{ fontSize: 11, fill: '#9a7412' }} tickLine={false} axisLine={false} tickFormatter={(v) => `${v}\u00a0%`} />
                 <Tooltip

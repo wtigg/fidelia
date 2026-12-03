@@ -160,7 +160,7 @@ export default function Impact() {
                   </div>
                 </div>
                 <div className="flex flex-col justify-center gap-3">
-                  <div className="rounded-2xl bg-brand-900 p-5 text-white">
+                  <div data-tour="impact-resultat" className="rounded-2xl bg-brand-900 p-5 text-white">
                     <p className="text-sm text-brand-100/80">Avec les mêmes {capacity} contacts, Fidélia vise</p>
                     <p className="mt-1 font-display text-4xl tabular-nums text-gold" data-check="gain" data-capacity={capacity} data-model={totals.model} data-rfm={totals.rfm}>{totals.model >= totals.rfm ? '+' : '−'}{formatMoney(Math.abs(totals.model - totals.rfm))}</p>
                     <p className="mt-1 text-sm text-brand-100/80">de plus par an que la méthode habituelle, soit {fx((totals.model / Math.max(totals.rfm, 1)), 1)} fois plus.</p>

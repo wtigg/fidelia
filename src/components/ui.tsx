@@ -146,7 +146,7 @@ export function Drawer({ open, onClose, children, title }: { open: boolean; onCl
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="absolute inset-0 bg-brand-900/35" onClick={onClose} />
-      <aside role="dialog" aria-modal="true" className="relative flex h-full w-full max-w-2xl flex-col bg-stone-50 shadow-2xl">
+      <aside data-tour="fiche" role="dialog" aria-modal="true" className="relative flex h-full w-full max-w-2xl flex-col bg-stone-50 shadow-2xl">
         <header className="flex items-center justify-between border-b border-stone-200 bg-white px-6 py-4">
           <div className="min-w-0">{title}</div>
           <Button ref={closeRef} variant="ghost" size="sm" onClick={onClose} aria-label="Fermer">
@@ -174,4 +174,28 @@ export function Th({ children, className }: { children?: ReactNode; className?: 
 }
 export function Td({ children, className }: { children?: ReactNode; className?: string }) {
   return <td className={cx('px-4 py-3 align-middle', className)}>{children}</td>
+}
+
+type TipItem = { name?: unknown; value?: unknown; color?: string; dataKey?: unknown; payload?: Record<string, unknown> & { fill?: string } }
+/** Infobulle commune des graphiques : pastille de couleur + texte foncé (le jaune « Ponctuel » était illisible sur fond blanc),
+ *  ordre du haut vers le bas comme les aires empilées, total facultatif. */
+export function ChartTip({ active, payload, label, names, money, unit, total }: { active?: boolean; payload?: TipItem[]; label?: ReactNode; names?: Record<string, string>; money?: boolean; unit?: string; total?: boolean }) {
+  if (!active || !payload?.length) return null
+  const fmt = (v: number) => (money ? `${Math.round(v).toLocaleString('fr-CA')}\u00a0$` : `${v.toLocaleString('fr-CA')}${unit ? `\u00a0${unit}` : ''}`)
+  const items = [...payload].reverse()
+  const sum = items.reduce((a, p) => a + Number(p.value ?? 0), 0)
+  return (
+    <div className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs shadow-lg">
+      {label != null && label !== '' && <p className="mb-1 font-semibold capitalize text-stone-900">{label}</p>}
+      <ul className="space-y-0.5">
+        {items.map((p, i) => (
+          <li key={i} className="flex items-center justify-between gap-4">
+            <span className="flex items-center gap-1.5 text-stone-600"><i className="size-2.5 rounded-full" style={{ background: p.payload?.fill ?? p.color }} />{names?.[String(p.dataKey)] ?? String(p.name)}</span>
+            <span className="font-medium tabular-nums text-stone-900">{fmt(Number(p.value ?? 0))}</span>
+          </li>
+        ))}
+      </ul>
+      {total && items.length > 1 && <p className="mt-1 flex justify-between gap-4 border-t border-stone-100 pt-1 font-semibold text-stone-900"><span>Total</span><span className="tabular-nums">{fmt(sum)}</span></p>}
+    </div>
+  )
 }

@@ -532,7 +532,7 @@ function Simulator({ report, kind }: { report: ModelReport; kind: ModelKind }) {
   )
 
   return (
-    <Card className="mt-6" title="Essayez vous-même" subtitle="Changez quelques signaux d'un donateur et voyez son score réagir en direct." action={
+    <Card id="tour-essai" className="mt-6" title="Essayez vous-même" subtitle="Changez quelques signaux d'un donateur et voyez son score réagir en direct." action={
       <Button size="sm" variant="secondary" onClick={() => pool.length && setF(pool[Math.floor(Math.random() * pool.length)].features)}>
         <Shuffle className="size-3.5" /> Donateur au hasard
       </Button>

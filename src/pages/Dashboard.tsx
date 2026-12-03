@@ -6,7 +6,7 @@ import { DonorDrawer } from '../components/DonorDrawer.tsx'
 import { TechDetails } from '../components/plain/TechDetails.tsx'
 import { Term } from '../components/plain/Term.tsx'
 import { WHO, times } from '../components/plain/words.ts'
-import { Badge, Card, PageHeader, ProbBar, Stat } from '../components/ui.tsx'
+import { Badge, Card, ChartTip, PageHeader, ProbBar, Stat } from '../components/ui.tsx'
 import { actionStats } from '../lib/actionStats.ts'
 import { addMonths, formatMoney, monthIndex, fx } from '../lib/dates.ts'
 import { DEFAULT_EFFECT, simulate, valueAtStake } from '../lib/impact.ts'
@@ -18,6 +18,9 @@ import { useStore } from '../state/store.tsx'
 import kdd from '../data/kdd98.json'
 
 const monthFmt = new Intl.DateTimeFormat('fr-CA', { month: 'short', timeZone: 'UTC' })
+/** « janv. 26 » au changement d'année, sinon le mois seul : deux « avr. » sur l'axe se distinguent */
+const shortLabel = (d: Date) => (d.getUTCMonth() === 0 ? `${monthFmt.format(d)} ${String(d.getUTCFullYear()).slice(2)}` : monthFmt.format(d))
+const monthYearFmt = new Intl.DateTimeFormat('fr-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 /** Noms simples des contrôles R1 à R6 (détail dans la page Modèle IA) */
 const CHECK_NAMES: Record<string, string> = {
   R1: 'mieux que le hasard',
@@ -64,7 +67,7 @@ export default function Dashboard() {
   const series = useMemo(() => {
     const start = new Date(dataset.historyStart)
     const months = monthIndex(new Date(dataset.refDate), start)
-    const rows = Array.from({ length: months }, (_, m) => ({ label: monthFmt.format(addMonths(start, m)), monthly: 0, one_time: 0, annual: 0 }))
+    const rows = Array.from({ length: months }, (_, m) => ({ key: monthYearFmt.format(addMonths(start, m)), label: shortLabel(addMonths(start, m)), monthly: 0, one_time: 0, annual: 0 }))
     for (const g of dataset.donations) {
       if (g.status !== 'paid') continue
       const m = monthIndex(new Date(g.date), start)
@@ -100,7 +103,7 @@ export default function Dashboard() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div data-tour="kpi" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Donateurs actifs" value={kpi.active.toLocaleString('fr-CA')} hint={`dont ${kpi.monthly} mensuels`} />
         <Stat label="Dons mensuels récurrents" value={formatMoney(kpi.mrr)} hint={`soit ${formatMoney(kpi.mrr * 12)} par an`} />
         <Stat label="Dons mensuels à risque" value={formatMoney(kpi.atRisk)} hint="par an, selon la chance que chacun arrête" tone="bad" />
@@ -120,9 +123,10 @@ export default function Dashboard() {
             <ResponsiveContainer>
               <AreaChart data={series} margin={{ left: 4, right: 12, top: 4 }}>
                 <CartesianGrid vertical={false} stroke="#ece7da" />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#8f8c80' }} tickLine={false} axisLine={false} interval={2} />
+                {/* clé unique par mois (« avril 2025 » ≠ « avril 2026 ») : avec le seul nom du mois, l'infobulle et les points se plaçaient sur le premier avril */}
+                <XAxis dataKey="key" tick={{ fontSize: 11, fill: '#8f8c80' }} tickLine={false} axisLine={false} interval={2} tickFormatter={(v) => series.find((r) => r.key === v)?.label ?? ''} />
                 <YAxis tick={{ fontSize: 11, fill: '#8f8c80' }} tickLine={false} axisLine={false} width={56} tickFormatter={(v) => `${(v / 1000).toLocaleString('fr-CA', { maximumFractionDigits: v < 10000 ? 1 : 0 })} k$`} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e2ddd0', fontSize: 12 }} formatter={(v, n) => [formatMoney(Number(v)), n === 'monthly' ? 'Mensuel' : n === 'annual' ? 'Annuel' : 'Ponctuel']} />
+                <Tooltip cursor={{ stroke: '#8f8c80', strokeDasharray: '3 3' }} content={<ChartTip money names={{ one_time: 'Ponctuel', annual: 'Annuel', monthly: 'Mensuel' }} total />} />
                 <Area type="monotone" dataKey="monthly" stackId="1" isAnimationActive={false} stroke="#1c794a" fill="#1c794a" fillOpacity={0.85} />
                 <Area type="monotone" dataKey="annual" stackId="1" isAnimationActive={false} stroke="#2b6cb0" fill="#2b6cb0" fillOpacity={0.6} />
                 <Area type="monotone" dataKey="one_time" stackId="1" isAnimationActive={false} stroke="#f4c95d" fill="#f4c95d" fillOpacity={0.8} />
@@ -139,7 +143,7 @@ export default function Dashboard() {
                   <Pie data={segments} dataKey="value" isAnimationActive={false} innerRadius={42} outerRadius={68} paddingAngle={2} stroke="none">
                     {segments.map((s) => <Cell key={s.seg} fill={SEG_COLOR[s.seg]} />)}
                   </Pie>
-                  <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e2ddd0', fontSize: 12 }} itemStyle={{ color: '#2b3d33' }} formatter={(v, n) => [`${Number(v).toLocaleString('fr-CA')} donateurs`, n]} />
+                  <Tooltip content={<ChartTip unit="donateurs" />} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -216,7 +220,7 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      <Card className="mt-6" title="Fidélia fait-il mieux que la méthode habituelle ?" subtitle={<>Testé sur des <Term k="jamaisVus">donateurs gardés pour le test</Term>. <Term k="methode">Méthode habituelle</Term> : trier par dernier don, fréquence et montant.</>} action={
+      <Card id="tour-preuve" className="mt-6 scroll-mt-6" title="Fidélia fait-il mieux que la méthode habituelle ?" subtitle={<>Testé sur des <Term k="jamaisVus">donateurs gardés pour le test</Term>. <Term k="methode">Méthode habituelle</Term> : trier par dernier don, fréquence et montant.</>} action={
         <Link to="/modele" className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-600"><CheckCircle2 className="size-4" />Voir les vérifications</Link>
       }>
         <div className="grid grid-cols-1 gap-px bg-stone-100 sm:grid-cols-2 xl:grid-cols-4">

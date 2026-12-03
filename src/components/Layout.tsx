@@ -116,7 +116,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="absolute inset-y-0 left-0 w-64">{sidebar}</div>
         </div>
       )}
-      <main key={location.pathname} className={cx('mx-auto max-w-7xl px-4 py-8 sm:px-8 lg:py-10', tourStep !== null && 'pb-72 sm:pb-80')}>
+      <main key={location.pathname} className={cx('page-in mx-auto max-w-7xl px-4 py-8 sm:px-8 lg:py-10', tourStep !== null && 'pb-[70vh]!')}>
         {trainError && (
           <p role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" />

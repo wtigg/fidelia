@@ -108,7 +108,7 @@ export default function Recommendations() {
         }
       />
 
-      <div className="mb-4 flex flex-col gap-3">
+      <div data-tour="listes-onglets" className="mb-4 flex flex-col gap-3">
         <div className="hidden sm:block">
           <Tabs<Filter> value={filter} onChange={changeFilter} items={filterItems} />
         </div>
@@ -143,7 +143,7 @@ export default function Recommendations() {
         </p>
       )}
 
-      <Card>
+      <Card id="tour-listes">
         {training && !all.length ? (
           <Empty icon={<Sparkles className="size-5" />} title="Le modèle s'entraîne…">Les recommandations apparaissent dans un instant.</Empty>
         ) : !list.length ? (
