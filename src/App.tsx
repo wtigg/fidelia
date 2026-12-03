@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ComponentType } from 'react'
+import { lazy, Suspense, useEffect, type ComponentType } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { Layout } from './components/Layout.tsx'
@@ -42,7 +42,24 @@ function PageLoading() {
   )
 }
 
+/** Toutes les pages, préchargées juste après le premier affichage : pendant la visite guidée, plus d'écran
+ *  « Chargement de la page… » entre deux étapes, et la démo tient même si le wifi coupe ensuite. */
+const PAGES = [
+  () => import('./pages/Dashboard.tsx'),
+  () => import('./pages/Recommendations.tsx'),
+  () => import('./pages/Impact.tsx'),
+  () => import('./pages/Donors.tsx'),
+  () => import('./pages/Campaigns.tsx'),
+  () => import('./pages/Automations.tsx'),
+  () => import('./pages/Model.tsx'),
+  () => import('./pages/Data.tsx'),
+]
+
 export default function App() {
+  useEffect(() => {
+    const t = window.setTimeout(() => PAGES.forEach((load) => load().catch(() => {})), 1200)
+    return () => window.clearTimeout(t)
+  }, [])
   return (
     <Layout>
       <Suspense fallback={<PageLoading />}>

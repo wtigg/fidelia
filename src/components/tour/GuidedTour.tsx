@@ -78,7 +78,7 @@ const STEPS: Step[] = [
     title: 'Le vrai modèle, en direct',
     targets: ['#tour-essai'],
     text: () => <>Le modèle a appris des dons passés et tourne ici, dans le navigateur. Le score change aussitôt, et Fidélia dit <b>pourquoi</b>.</>,
-    tryIt: 'Montez « Paiements échoués » ou « Dernier don, il y a ».',
+    tryIt: 'Baissez « Courriels ouverts », puis montez « Paiements échoués » et « Dernier don » : le risque passe de 1 % à plus de 25 %.',
   },
   {
     to: '/campagnes',
