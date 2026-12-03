@@ -5,6 +5,7 @@ import { useStore } from '../../state/store.tsx'
 import { MODEL_KINDS } from '../../ml/pipeline.ts'
 import type { ModelKind } from '../../lib/types.ts'
 import { times } from '../plain/words.ts'
+import kdd from '../../data/kdd98.json'
 import { Button, Logo, cx } from '../ui.tsx'
 
 /**
@@ -18,6 +19,17 @@ interface Ctx {
   churn: string | null
   used: number
 }
+
+/** Chiffres de la vraie base de données (KDD Cup 1998), lus dans le même fichier que la page Modèle IA */
+type KddEval = { algorithm: string; ap: number; apDiffVsRfmCI?: [number, number] }
+type KddTask = { baseRate: number; selected: string; evaluations: KddEval[]; profit?: { modelTop20: { net: number }; rfmTop20: { net: number } } }
+const K = kdd as unknown as { n: number; reactivation: KddTask; hausse: KddTask }
+const kddProfit = K.reactivation.profit ? Math.round((K.reactivation.profit.modelTop20.net / K.reactivation.profit.rfmTop20.net - 1) * 100) : null
+const kddHausse = (() => {
+  const sel = K.hausse.evaluations.find((e) => e.algorithm === K.hausse.selected)
+  const rfm = K.hausse.evaluations.find((e) => e.algorithm === 'rfm')
+  return sel && rfm ? times(sel.ap / rfm.ap) : null
+})()
 interface Step {
   to: string
   title: string
@@ -32,63 +44,90 @@ interface Step {
   tryIt?: string
 }
 
+const METHODE = (
+  <span className="mt-2 flex flex-wrap items-center gap-1.5">
+    {['récemment', 'souvent', 'beaucoup'].map((t, i) => (
+      <span key={t} className="flex items-center gap-1.5 rounded-full bg-stone-100 px-2.5 py-1 text-[12px] font-medium text-stone-800">
+        <span className="grid size-4 place-items-center rounded-full bg-white text-[10px] font-semibold">{i + 1}</span>
+        {t}
+      </span>
+    ))}
+  </span>
+)
+
+/** Ton pitch : un titre qui affirme, une ou deux phrases de preuve. Sophie = la persona de l'affiche (bloc 1). */
 const STEPS: Step[] = [
   {
     to: '/',
-    title: "Tout, d'un coup d'œil",
+    title: "Ce qui est en jeu, d'un coup d'œil",
     targets: ['[data-tour="kpi"]'],
     mobileTargets: ['[data-tour="kpi"] > :nth-child(3)', '[data-tour="kpi"] > :nth-child(4)'],
-    text: (c) => <>{c.n} donateurs analysés. <b>En rouge</b> : les dons mensuels qui risquent de s'arrêter. <b>En vert foncé</b> : ce qu'une campagne de 300 contacts peut récupérer.</>,
+    text: (c) => <>Sophie ouvre Fidélia : {c.n} donateurs déjà analysés. <b>En rouge</b>, les dons mensuels qui risquent de s'arrêter. <b>En vert</b>, ce qu'une campagne de 300 contacts peut récupérer.</>,
   },
   {
     to: '/',
-    title: 'Fidélia fait-il mieux ?',
+    title: 'Mieux que le tri habituel',
     targets: ['#tour-preuve'],
-    mobileTargets: ['#tour-preuve > header', '#tour-preuve > div > div:first-child'],
+    mobileTargets: ['#tour-preuve > header', '[data-tour="methode"]'],
     text: (c) => (
       <>
-        On le compare à la <b>méthode habituelle</b> des organismes : trier les donateurs par dernier don, fréquence et montant.
-        {c.churn && <> Pour repérer ceux qui vont arrêter, Fidélia trouve <b>{c.churn} fois plus</b> de vrais cas.</>} Il gagne sur <b>{c.used} listes sur 4</b>.
-        {c.used < 4 && <> Sur l'autre, il ne fait pas mieux : il ne fait pas semblant et garde le tri simple.</>}
+        Sans IA, les organismes mettent en premier ceux qui ont donné :{METHODE}
+        <span className="mt-2 block">
+          Fidélia lit aussi les courriels ouverts et les paiements échoués.{c.churn && <> Sur nos donateurs fictifs : <b>{c.churn} fois plus</b> de départs repérés.</>}
+          {c.used < 4 && <> Là où il ne fait pas mieux, il garde le tri simple.</>}
+        </span>
       </>
     ),
   },
   {
     to: '/recommandations',
-    title: 'Qui contacter cette semaine',
+    title: 'Par qui commencer ? Réglé.',
     targets: ['[data-tour="listes-onglets"]', '#tour-listes thead', '#tour-listes tbody tr:nth-child(4)'],
     mobileTargets: ['[data-tour="listes-onglets"]', '#tour-listes'],
-    text: () => <>Une liste par action : relancer, remercier, solliciter, réactiver. Chaque donateur est classé par <b>dollars à gagner</b> : on commence en haut.</>,
+    text: () => <>Une liste par action : relancer, remercier, solliciter, réactiver. Classée par <b>dollars à gagner</b>. Sophie commence en haut.</>,
   },
   {
     to: '/recommandations?type=churn_prevention&fiche=demo',
-    title: 'Pourquoi ce donateur ?',
+    title: 'Expliqué, pas une boîte noire',
     targets: ['[data-tour="fiche"]'],
-    text: () => <>Son risque d'arrêter, les <b>raisons en mots simples</b> et son historique sur 24 mois (en rouge : les paiements échoués). Vous décidez ; un clic prépare le courriel.</>,
+    text: () => <>Le risque d'arrêter, les <b>raisons en mots simples</b>, l'historique (en rouge : les paiements échoués). Sophie comprend, décide, et un clic prépare le courriel.</>,
   },
   {
     to: '/impact',
-    title: 'Combien ça rapporte',
+    title: 'Même effort, 3 fois plus de dons visés',
     targets: ['#capacite', '[data-tour="impact-resultat"]'],
-    text: () => <>Même nombre de contacts, plus de dons sauvés. Le ciblage est mesuré ; l'effet d'un courriel est une hypothèse, réglable plus bas.</>,
+    text: () => <>Le ciblage est mesuré sur des donateurs que le modèle n'a jamais vus. L'effet d'un courriel reste une hypothèse, réglable ici.</>,
     tryIt: 'Faites glisser « Donateurs contactés » de 300 à 100 : l’écart grandit.',
   },
   {
     to: '/modele',
-    title: 'Le vrai modèle, en direct',
+    title: 'Une vraie IA, en direct',
     targets: ['#tour-essai'],
-    text: () => <>Le modèle a appris des dons passés et tourne ici, dans le navigateur. Le score change aussitôt, et Fidélia dit <b>pourquoi</b>.</>,
+    text: () => <>Le modèle a appris des dons passés et tourne ici, dans le navigateur. Il réagit tout de suite, et dit toujours <b>pourquoi</b>.</>,
     tryIt: 'Baissez « Courriels ouverts », puis montez « Paiements échoués » et « Dernier don » : le risque passe de 1 % à plus de 25 %.',
   },
   {
+    to: '/modele?onglet=reel',
+    title: 'Vérifié sur une vraie base de données',
+    targets: ['#tour-reel', '#tour-reel-stats'],
+    mobileTargets: ['#tour-reel'],
+    text: () => (
+      <>
+        Pas seulement sur nos donateurs fictifs : la même méthode, testée sur une base publique de <b>{K.n.toLocaleString('fr-CA')} vrais donateurs</b> (KDD Cup 1998).
+        {kddProfit !== null && <> Même budget : <b>+{kddProfit} % de profit</b> par rapport au tri habituel.</>}
+        {kddHausse && <> Et pour repérer qui donnera plus, {kddHausse} fois mieux.</>}
+      </>
+    ),
+  },
+  {
     to: '/campagnes',
-    title: 'Lundi matin : les courriels',
+    title: 'Rien ne part sans un humain',
     targets: ['#courriel-editeur'],
     needsDraft: true,
-    text: () => <>Le brouillon parle de la vraie situation du donateur, sans montant inventé. Relisez, approuvez, envoyez : <b>rien ne part sans un humain</b>. Environ 10 % des donateurs sont mis de côté pour mesurer si les courriels rapportent vraiment.</>,
+    text: () => <>Le courriel est prêt et parle de la vraie situation du donateur, sans montant inventé. Sophie relit, approuve, envoie. Environ 10 % des donateurs sont mis de côté pour <b>prouver</b> que ça rapporte.</>,
   },
 ]
-/** 0 = accueil, 1 à 7 = étapes, 8 = fin */
+/** 0 = accueil, 1 à STEPS.length = étapes, STEPS.length + 1 = fin */
 const LAST = STEPS.length + 1
 
 const isSmall = () => typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 639px)').matches
@@ -259,10 +298,10 @@ export function GuidedTour({ step, onStep }: { step: number | null; onStep: (s: 
                 <CountUp to={43.3} />&nbsp;%
               </p>
               <p className="tour-rise mt-3 text-[15px] leading-relaxed text-white/85" style={{ animationDelay: '200ms' }}>des donateurs seulement redonnent l'année suivante (FEP, données 2025).</p>
-              <h2 id="tour-title" className="tour-rise mt-6 font-display text-[26px] leading-tight" style={{ animationDelay: '450ms' }}>Qui relancer, remercier ou solliciter en premier ?</h2>
-              <p className="tour-rise mt-2 text-[15px] leading-relaxed text-white/80" style={{ animationDelay: '600ms' }}>Fidélia le dit à une petite équipe, et n'utilise l'IA que là où elle bat la méthode habituelle.</p>
+              <h2 id="tour-title" className="tour-rise mt-6 font-display text-[26px] leading-tight" style={{ animationDelay: '450ms' }}>Sophie a 2 heures par semaine pour 4 000 donateurs. Par qui commencer ?</h2>
+              <p className="tour-rise mt-2 text-[15px] leading-relaxed text-white/80" style={{ animationDelay: '600ms' }}>Fidélia lui dit qui relancer, remercier ou solliciter en premier. Et n'utilise l'IA que là où elle fait mieux que le tri habituel.</p>
               <div className="tour-rise mt-8 flex flex-wrap items-center justify-between gap-3" style={{ animationDelay: '800ms' }}>
-                <span className="text-xs text-white/55">7 étapes · environ 3 minutes · touches ← →</span>
+                <span className="text-xs text-white/55">{STEPS.length} étapes · environ 3 minutes · touches ← →</span>
                 <button autoFocus onClick={() => go(1)} className="group flex items-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-brand-900 shadow-lg shadow-black/20 transition hover:brightness-105 active:scale-[0.98]">
                   Commencer la visite <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </button>
@@ -274,7 +313,7 @@ export function GuidedTour({ step, onStep }: { step: number | null; onStep: (s: 
               <ul className="mt-6 space-y-4">
                 {[
                   { icon: Target, t: 'Par qui commencer', d: 'Une liste par action, classée par dollars à gagner.' },
-                  { icon: TrendingUp, t: 'Prouvé avant d’être utilisé', d: ctx.churn ? `${ctx.churn} fois mieux que la méthode habituelle pour repérer les départs.` : 'Testé contre la méthode habituelle sur chaque liste.' },
+                  { icon: TrendingUp, t: 'Prouvé avant d’être utilisé', d: ctx.churn ? `${ctx.churn} fois plus de départs repérés qu’avec le tri habituel (récent, souvent, beaucoup).` : 'Testé contre la méthode habituelle sur chaque liste.' },
                   { icon: ShieldCheck, t: 'Un humain décide', d: 'Chaque courriel est relu et approuvé avant de partir.' },
                 ].map(({ icon: Icon, t, d }, i) => (
                   <li key={t} className="tour-rise flex items-start gap-3" style={{ animationDelay: `${150 + i * 120}ms` }}>

@@ -2,7 +2,7 @@
 export const GLOSSARY = {
   methode: {
     term: 'Méthode habituelle',
-    def: 'Le tri classique des collecteurs de fonds : date du dernier don, nombre de dons et montant donné (règle RFM).',
+    def: 'Le tri que font déjà la plupart des organismes, sans IA : en premier, les donateurs qui ont donné récemment, souvent et beaucoup (règle RFM : récence, fréquence, montant).',
   },
   precision: {
     term: 'Précision pour trouver les bons donateurs',

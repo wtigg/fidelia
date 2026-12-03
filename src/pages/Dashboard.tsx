@@ -64,6 +64,14 @@ export default function Dashboard() {
     }
   }, [scores, donorsById, reports, handled])
 
+  // « ×2,7 » de l'encadré qui explique la méthode habituelle : même calcul que la colonne Risque d'arrêt
+  const churnX = (() => {
+    const r = reports.churn
+    const shown = r?.deployed === 'rfm' ? r.selected : r?.deployed
+    const ev = r?.evaluations.find((e) => e.algorithm === shown)
+    const rfm = r?.evaluations.find((e) => e.algorithm === 'rfm')
+    return ev ? times(ev.ap / Math.max(rfm?.ap ?? 1, 1e-6)) : null
+  })()
   const series = useMemo(() => {
     const start = new Date(dataset.historyStart)
     const months = monthIndex(new Date(dataset.refDate), start)
@@ -223,6 +231,18 @@ export default function Dashboard() {
       <Card id="tour-preuve" className="mt-6 scroll-mt-6" title="Fidélia fait-il mieux que la méthode habituelle ?" subtitle={<>Testé sur des <Term k="jamaisVus">donateurs gardés pour le test</Term>. <Term k="methode">Méthode habituelle</Term> : trier par dernier don, fréquence et montant.</>} action={
         <Link to="/modele" className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-600"><CheckCircle2 className="size-4" />Voir les vérifications</Link>
       }>
+        {/* les juges et les organismes ne connaissent pas « RFM » : on dit en clair ce qu'est la méthode habituelle */}
+        <div data-tour="methode" className="flex flex-col gap-3 border-b border-stone-100 bg-cream/60 px-5 py-4 lg:flex-row lg:items-center lg:gap-6">
+          <p className="text-sm leading-5 text-stone-700 lg:max-w-xs"><b className="text-stone-900">La méthode habituelle</b>, c'est le tri que font déjà la plupart des organismes, à la main ou dans Excel. Ils mettent en premier les donateurs qui ont donné :</p>
+          <ol className="flex flex-wrap gap-2 text-sm">
+            {['récemment', 'souvent', 'beaucoup'].map((t, i) => (
+              <li key={t} className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 font-medium text-stone-800 ring-1 ring-stone-200">
+                <span className="grid size-5 place-items-center rounded-full bg-stone-200 text-[11px] font-semibold text-stone-700">{i + 1}</span>{t}
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm leading-5 text-stone-700 lg:flex-1">Fidélia regarde en plus les <b className="text-stone-900">courriels ouverts</b>, les <b className="text-stone-900">paiements échoués</b> et l'évolution des dons. {churnX && <><b className="text-brand-700">×{churnX}</b> veut dire : {churnX} fois plus de bons donateurs trouvés qu'avec ce tri.</>}</p>
+        </div>
         <div className="grid grid-cols-1 gap-px bg-stone-100 sm:grid-cols-2 xl:grid-cols-4">
           {MODEL_KINDS.map((k) => {
             const r = reports[k]

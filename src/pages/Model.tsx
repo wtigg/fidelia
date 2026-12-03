@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from 'recharts'
 import { AlertTriangle, CheckCircle2, Database, Loader2, RefreshCw, Shuffle, XCircle } from 'lucide-react'
 import { Badge, Button, Card, PageHeader, Stat, Tabs, Td, Th, cx } from '../components/ui.tsx'
@@ -23,7 +24,14 @@ type Tab = ModelKind | 'kdd'
 
 export default function Model() {
   const { reports, training, trainingStep, trainMs, retrain, algoChoice, setAlgo, modelVersion } = useStore()
-  const [tab, setTab] = useState<Tab>('churn')
+  // ?onglet=reel (visite guidée) : ouvre directement l'onglet Données réelles
+  const [params] = useSearchParams()
+  const [tab, setTab] = useState<Tab>(() => (params.get('onglet') === 'reel' ? 'kdd' : 'churn'))
+  // suit l'adresse (visite : étape « vraie base » puis retour à l'étape précédente) ; les clics sur les onglets ne la changent pas
+  const onglet = params.get('onglet')
+  useEffect(() => {
+    setTab(onglet === 'reel' ? 'kdd' : 'churn')
+  }, [onglet])
   const report = tab !== 'kdd' ? reports[tab] : undefined
 
   return (
@@ -642,7 +650,7 @@ function RealData() {
         </div>
       </Card>
 
-      <div className="mt-6 rounded-2xl bg-brand-900 p-6 text-white">
+      <div id="tour-reel" className="mt-6 rounded-2xl bg-brand-900 p-6 text-white">
         <p className="text-sm text-brand-100/80">En bref</p>
         <p className="mt-1 font-display text-xl leading-snug sm:text-2xl">
           Sur de vrais donateurs, avec le même budget, cibler les inactifs avec notre méthode rapporte <span className="text-gold">{Math.round((profit.modelTop20.net / profit.rfmTop20.net - 1) * 100)} % de profit en plus</span> que la méthode habituelle.
@@ -655,7 +663,7 @@ function RealData() {
         </p>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div id="tour-reel-stats" className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         <Stat label="Envoyer à tout le monde" value={formatMoney(profit.everyone.net)} hint={`profit net sur ${profit.everyone.mailed.toLocaleString('fr-CA')} envois (test), ${fx(profit.cost, 2)} $ US par envoi`} />
         <Stat label="Budget limité à 20 % : méthode habituelle" value={formatMoney(profit.rfmTop20.net)} hint={`${profit.rfmTop20.mailed.toLocaleString('fr-CA')} envois aux donateurs les mieux classés par cette méthode`} />
         <Stat label="Budget limité à 20 % : modèle" value={formatMoney(profit.modelTop20.net)} hint={`+${Math.round((profit.modelTop20.net / profit.rfmTop20.net - 1) * 100)} % vs méthode habituelle, avec 5 fois moins d'envois que « tout le monde »`} tone="good" />
