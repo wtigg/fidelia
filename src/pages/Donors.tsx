@@ -42,7 +42,8 @@ export default function Donors() {
   return (
     <>
       <PageHeader title="Donateurs" subtitle="Toute votre base, avec la chance ou le risque calculé par Fidélia pour chaque donateur. Cliquez sur un nom pour voir pourquoi." />
-      <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      {/* onglets, tri et recherche sur une ligne seulement en très grand écran : à 1440 px, « Inactif » passait à la ligne dans les onglets */}
+      <div className="mb-4 flex flex-col gap-3 2xl:flex-row 2xl:items-center 2xl:justify-between">
         <Tabs<Filter>
           value={seg}
           onChange={(v) => { setSeg(v); setLimit(PAGE) }}
@@ -66,7 +67,7 @@ export default function Donors() {
             value={q}
             onChange={(e) => { setQ(e.target.value); setLimit(PAGE) }}
             placeholder="Nom, email, ville…"
-            className="h-9 w-full rounded-lg border border-stone-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 lg:w-72"
+            className="h-9 w-full rounded-lg border border-stone-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 sm:w-72"
           />
         </label>
         </div>
@@ -98,7 +99,7 @@ export default function Donors() {
                     </Td>
                     <Td className="hidden sm:table-cell"><span title={SEGMENT_HELP[s.segment]}><Badge className={SEGMENT_TONE[s.segment]}>{SEGMENT_LABELS[s.segment]}{s.segment === 'lapsed' && s.features.recencyDays < 365 && donorsById.get(s.donorId)?.churnDate ? ' · mensuel arrêté' : ''}</Badge></span></Td>
                     <Td className="hidden text-right tabular-nums sm:table-cell">{formatMoney(s.features.amount12m)}</Td>
-                    <Td className="hidden text-right tabular-nums text-stone-600 sm:table-cell">il y a {s.features.recencyDays} j</Td>
+                    <Td className="hidden whitespace-nowrap text-right tabular-nums text-stone-600 sm:table-cell">il y a {s.features.recencyDays}&nbsp;j</Td>
                     <Td className="hidden text-right tabular-nums text-stone-600 md:table-cell">{Math.round(s.features.openRate3m * 100)} %</Td>
                     <Td className="hidden sm:table-cell">
                       <div className="flex items-center gap-2">

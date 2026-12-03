@@ -42,7 +42,10 @@ function WrapTick({ x, y, payload, width = 360, visibleTicksCount = 4 }: { x?: n
 
 /** Montant au-dessus d'une barre, sur une seule ligne */
 function BarValue(props: { x?: unknown; y?: unknown; width?: unknown; value?: unknown }) {
-  const x = Number(props.x ?? 0) + Number(props.width ?? 0) / 2
+  const w = Number(props.width ?? 0)
+  // barres trop étroites (téléphone) : les montants se chevauchaient ; le toucher affiche l'infobulle
+  if (w < 22) return null
+  const x = Number(props.x ?? 0) + w / 2
   const y = Number(props.y ?? 0) - 5
   return <text x={x} y={y} textAnchor="middle" fontSize={10} fill="#646a5f">{`${Math.round(Number(props.value ?? 0)).toLocaleString('fr-CA')}\u00a0$`}</text>
 }
@@ -205,7 +208,7 @@ export default function Impact() {
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2 xl:items-start">
         <Card title="Part de la valeur captée selon l'effort" subtitle={<>Mesurée sur des <Term k="jamaisVus">donateurs gardés pour le test</Term></>}>
           <div className="px-5 pt-4">
             <WrapTabs<ModelKind> value={curveKind} onChange={setCurveKind} items={MODEL_KINDS.map((k) => ({ value: k, label: MODEL_SPECS[k].action }))} />
