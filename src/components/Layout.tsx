@@ -22,8 +22,9 @@ const NAV = [
 export function Layout({ children }: { children: ReactNode }) {
   const { training, trainingStep, trainError, trainSkipped, dataset, campaign, scores, modelTrainedAt } = useStore()
   const [open, setOpen] = useState(false)
-  const [tourStep, setTourStep] = useState<number | null>(null)
   const location = useLocation()
+  // à l'ouverture du site (accueil), la visite guidée démarre seule : écran d'intro, puis les 8 étapes
+  const [tourStep, setTourStep] = useState<number | null>(() => (location.pathname === '/' ? 0 : null))
   const navigate = useNavigate()
   const drafts = campaign.filter((c) => c.status === 'draft' || c.status === 'approved').length
   // badge = recommandations pas encore traitées (ni préparées, ni envoyées, ni mises de côté, ni ignorées)

@@ -192,7 +192,7 @@ export default function Data() {
               >
                 <RefreshCw className="size-4" /> Remettre la démo à zéro
               </Button>
-              <p className="mt-1 text-xs text-stone-400">Revient aux 4 000 donateurs de démonstration et au modèle versionné, sans courriels ni réglages modifiés.</p>
+              <p className="mt-1 text-xs text-stone-400">Revient aux 4&nbsp;000 donateurs de démonstration et au modèle versionné, sans courriels ni réglages modifiés.</p>
             </div>
           </div>
         </Card>

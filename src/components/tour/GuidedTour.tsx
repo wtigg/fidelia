@@ -307,7 +307,7 @@ export function GuidedTour({ step, onStep }: { step: number | null; onStep: (s: 
                 <CountUp to={43.3} />&nbsp;%
               </p>
               <p className="tour-rise mt-3 text-[15px] leading-relaxed text-white/85" style={{ animationDelay: '200ms' }}>des donateurs seulement redonnent l'année suivante (FEP, données 2025).</p>
-              <h2 id="tour-title" className="tour-rise mt-6 font-display text-[26px] leading-tight" style={{ animationDelay: '450ms' }}>Sophie a 2 heures par semaine pour 4 000 donateurs. Par qui commencer ?</h2>
+              <h2 id="tour-title" className="tour-rise mt-6 font-display text-[26px] leading-tight" style={{ animationDelay: '450ms' }}>Sophie a 2&nbsp;heures par semaine pour 4&nbsp;000&nbsp;donateurs. Par qui commencer&nbsp;?</h2>
               <p className="tour-rise mt-2 text-[15px] leading-relaxed text-white/80" style={{ animationDelay: '600ms' }}>Fidélia lui dit qui relancer, remercier ou solliciter en premier. Et n'utilise l'IA que là où elle fait mieux que le tri habituel.</p>
               <div className="tour-rise mt-8 flex flex-wrap items-center justify-between gap-3" style={{ animationDelay: '800ms' }}>
                 <span className="text-xs text-white/55">{STEPS.length} étapes · environ 3 minutes · touches ← →</span>
