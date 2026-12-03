@@ -5,15 +5,15 @@
 <title>L'IA de Fidélia, en clair</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-@page { size: Letter; margin: 0 }
+@page { size: 11in 8.5in; margin: 0 }
 :root { --forest:#0f3a26; --g800:#0d3f28; --g700:#0f5132; --g500:#1c794a; --g100:#d5ecdd; --g50:#e8f3ec;
   --gold:#f4c95d; --gold50:#fbf1d3; --cream:#f6f1de; --ink:#1f2420; --muted:#5b6359; --line:#e2ddd0; --red:#c2410c }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact }
 body { font-family: Inter, Helvetica, sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.45 }
-.page { width: 8.5in; height: 11in; position: relative; overflow: hidden; break-after: page; padding: .55in .6in .5in }
+.page { width: 11in; height: 8.5in; position: relative; overflow: hidden; break-after: page; padding: .45in .55in .5in }
 .page:last-child { break-after: auto }
-.foot { position: absolute; left: .6in; right: .6in; bottom: .3in; display: flex; justify-content: space-between;
+.foot { position: absolute; left: .55in; right: .55in; bottom: .25in; display: flex; justify-content: space-between;
   font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 5pt }
 h1, h2, .serif { font-family: "Playfair Display", Georgia, serif }
 h2 { font-size: 15pt; color: var(--forest); display: flex; align-items: baseline; gap: 8pt; margin: 0 0 6pt; line-height: 1.15 }
@@ -23,9 +23,14 @@ h3 { font-size: 9.8pt; font-weight: 700; color: var(--g700); margin: 0 0 3pt }
 p { margin: 0 0 5pt } ul { padding-left: 12pt; margin: 0 0 5pt } li { margin: 1.5pt 0 }
 li::marker { color: var(--g500) }
 b { font-weight: 600 }
-.sec { margin-bottom: 14pt }
+.sec { margin-bottom: 13pt }
+.cols { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18pt; align-items: start }
+.cols.even { grid-template-columns: 1fr 1fr }
+.stack { display: grid; gap: 10pt }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1.6fr; gap: 9pt }
+.grid3 .card, .grid4 .card { height: 100% }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt }
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9pt }
 .card { background: var(--g50); border-radius: 9pt; padding: 9pt 11pt }
 .card.cream { background: var(--cream) }
 .card.gold { background: var(--gold50) }
@@ -35,15 +40,15 @@ b { font-weight: 600 }
 .small { font-size: 8.4pt }
 
 /* couverture */
-.hero { background: var(--forest); color: #fff; margin: -.55in -.6in 16pt; padding: .5in .6in .38in; position: relative; overflow: hidden }
+.hero { background: var(--forest); color: #fff; margin: -.45in -.55in 14pt; padding: .38in .55in .3in; display: flex; justify-content: space-between; align-items: flex-end; gap: 30pt; position: relative; overflow: hidden }
 .hero::after { content: ""; position: absolute; right: -80pt; top: -90pt; width: 300pt; height: 300pt; border-radius: 50%;
   background: radial-gradient(circle, rgba(244,201,93,.22), rgba(244,201,93,0) 65%) }
 .brand { display: flex; align-items: center; gap: 8pt; font-family: "Playfair Display", serif; font-size: 15pt; font-weight: 700 }
 .brand svg { width: 24pt; height: 24pt }
-.eyebrow { font-size: 8pt; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-top: 18pt }
-.hero h1 { font-size: 31pt; line-height: 1.08; margin: 5pt 0 8pt; font-weight: 700 }
+.eyebrow { font-size: 8pt; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-top: 14pt }
+.hero h1 { font-size: 30pt; line-height: 1.08; margin: 5pt 0 8pt; font-weight: 700 }
 .hero h1 em { color: var(--gold); font-style: normal }
-.hero .lead { font-size: 11pt; color: rgba(255,255,255,.82); max-width: 410pt }
+.hero .lead { font-size: 11pt; color: rgba(255,255,255,.82); max-width: 300pt; margin: 0; position: relative; z-index: 1 }
 .big { font-family: "Playfair Display", serif; font-weight: 700; font-size: 26pt; line-height: 1; color: var(--forest) }
 .big.gold { color: #b07d00 }
 .stat p { font-size: 8.6pt; color: var(--muted); margin-top: 4pt }
@@ -82,7 +87,7 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
 .letter .L { font-family: "Playfair Display", serif; font-size: 20pt; font-weight: 700; color: var(--g500); line-height: 1 }
 .letter p { font-size: 8.4pt; margin: 2pt 0 0 }
 
-.quote { background: var(--forest); color: #fff; border-radius: 12pt; padding: 16pt 20pt; text-align: center; position: relative }
+.quote { background: var(--forest); color: #fff; border-radius: 12pt; padding: 11pt 20pt; text-align: center; position: relative }
 .quote .serif { font-size: 17pt; line-height: 1.25; font-weight: 700 }
 .quote .serif em { color: var(--gold); font-style: normal }
 .quote p.small { color: rgba(255,255,255,.7); margin: 6pt 0 0 }
@@ -96,12 +101,14 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
 <!-- PAGE 1 -->
 <section class="page">
   <div class="hero">
+   <div style="position:relative;z-index:1">
     <div class="brand">
       <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#f4c95d"/><path transform="translate(4 4)" d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" fill="none" stroke="#0f3a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Fidélia
     </div>
     <div class="eyebrow">Fiche équipe · Session d'affiches du 3 décembre 2026</div>
     <h1>L'IA de Fidélia,<br><em>en clair.</em></h1>
+   </div>
     <p class="lead">Tout ce qu'il faut savoir pour répondre aux juges&nbsp;: le problème, ce que fait l'IA, la méthode habituelle à battre, les preuves et les limites.</p>
   </div>
 
@@ -114,7 +121,8 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
     </div>
   </div>
 
-  <div class="sec">
+  <div class="cols">
+  <div class="sec" style="margin:0">
     <h2><span class="n">2</span>Ce que fait l'IA</h2>
     <p>Elle <b>prédit</b> ce que chaque donateur va probablement faire, avec 4 questions oui ou non.</p>
     <table>
@@ -129,7 +137,7 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
     </table>
   </div>
 
-  <div class="grid2">
+  <div class="stack">
     <div class="card">
       <h3>Du score à la liste</h3>
       <ul>
@@ -149,6 +157,7 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
       <p class="small muted">L'âge et la région ne servent pas à prédire. Seulement à vérifier l'équité.</p>
     </div>
   </div>
+  </div>
 
   <div class="foot"><span>Fidélia · Équipe 4 · TECH 60711 · HEC Montréal</span><span>1 / 3</span></div>
 </section>
@@ -158,12 +167,12 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
   <div class="sec">
     <h2><span class="n">3</span>La méthode habituelle&nbsp;: le tri RFM</h2>
     <p>Ce que font les organismes sans IA. Gratuit, dans Excel. <b>C'est l'adversaire à battre.</b></p>
-    <div class="letters">
+    <div class="grid4">
       <div class="letter"><div class="L">R</div><b>Récence</b><p>A-t-il donné récemment&nbsp;?</p></div>
       <div class="letter"><div class="L">F</div><b>Fréquence</b><p>Donne-t-il souvent&nbsp;?</p></div>
       <div class="letter"><div class="L">M</div><b>Montant</b><p>Donne-t-il beaucoup&nbsp;?</p></div>
-    </div>
     <div class="card gold"><p style="margin:0"><b>Pourquoi l'IA fait mieux.</b> RFM ne voit que les dons. L'IA voit aussi les <b>paiements échoués</b> et les <b>courriels plus ouverts</b>&nbsp;: les signes qu'un donateur s'en va.</p></div>
+    </div>
   </div>
 
   <div class="sec">
@@ -183,7 +192,7 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
 
   <div class="sec">
     <h2><span class="n">5</span>Les preuves</h2>
-    <div class="grid2">
+    <div class="grid3" style="grid-template-columns:1fr 1fr .9fr">
       <div class="card">
         <h3>Sur nos donateurs fictifs</h3>
         <p class="small muted">Parmi les 50 premiers noms, part qui va vraiment arrêter&nbsp;:</p>
@@ -209,22 +218,17 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
           <li>Réactivation&nbsp;: bat RFM, mais pas 2 fois le hasard. <b>Pas prouvée</b>, d'où «&nbsp;à l'essai&nbsp;».</li>
         </ul>
       </div>
+      <div class="card dark">
+        <h3>Les algorithmes, si on demande</h3>
+        <ul style="margin:0">
+          <li><b>Régression logistique&nbsp;:</b> simple, facile à expliquer.</li>
+          <li><b>Gradient boosting&nbsp;:</b> des petits arbres de décision qui se corrigent l'un l'autre.</li>
+          <li>Le meilleur est choisi seul, parfois un mélange des deux.</li>
+          <li>Codé à la main, vérifié contre scikit-learn. Tourne dans le navigateur.</li>
+        </ul>
+      </div>
     </div>
     <p class="small muted" style="margin-top:6pt">Pourquoi des données fictives&nbsp;? Les vraies données de donateurs sont privées. Nos 4&nbsp;000 donateurs sont générés et calés sur les taux de rétention publiés. KDD 98 vérifie que la <b>méthode</b> tient sur de vrais donateurs.</p>
-  </div>
-
-  <div class="card dark">
-    <h3>Les algorithmes, si on demande</h3>
-    <div class="grid2" style="gap:12pt">
-      <ul style="margin:0">
-        <li><b>Régression logistique&nbsp;:</b> simple, facile à expliquer.</li>
-        <li><b>Gradient boosting&nbsp;:</b> des petits arbres de décision qui se corrigent l'un l'autre.</li>
-      </ul>
-      <ul style="margin:0">
-        <li>Le meilleur est choisi seul, parfois un mélange des deux.</li>
-        <li>Codé à la main, vérifié contre scikit-learn. Tourne dans le navigateur.</li>
-      </ul>
-    </div>
   </div>
 
   <div class="foot"><span>Fidélia · Équipe 4 · TECH 60711 · HEC Montréal</span><span>2 / 3</span></div>
@@ -234,7 +238,7 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
 <section class="page">
   <div class="sec">
     <h2><span class="n">6</span>Une IA responsable</h2>
-    <div class="grid2">
+    <div class="grid3">
       <div class="card">
         <h3>Un humain décide</h3>
         <p>L'IA recommande. Sophie relit et approuve chaque courriel. Rien ne part seul.</p>
@@ -262,6 +266,7 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
     </div>
   </div>
 
+  <div class="cols" style="grid-template-columns:.85fr 1.15fr">
   <div class="sec">
     <h2><span class="n">7</span>Les limites, à dire sans gêne</h2>
     <ul class="check">
@@ -282,6 +287,7 @@ td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top
         <tr><td>Pourquoi pas la hausse&nbsp;?</td><td>Notre IA ne bat pas RFM sur cette tâche. Alors on garde le tri simple. C'est la règle.</td></tr>
       </tbody>
     </table>
+  </div>
   </div>
 
   <div class="quote">
