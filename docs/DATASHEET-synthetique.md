@@ -65,7 +65,7 @@ Elles pilotent :
 
 Le modèle doit retrouver ces variables cachées à partir des seuls signaux observables. C'est ce qui rend l'exercice non trivial.
 
-**Calibration** (`npm run calibration`), comparée au Fundraising Effectiveness Project (FEP, rapport du 4e trimestre 2025 ; AFP et GivingTuesday, 2026, voir les références du rapport) quand un chiffre publié existe, sinon à des hypothèses de l'équipe :
+**Calibration** (`npm run calibration`), comparée au Fundraising Effectiveness Project (FEP, rapport du 4e trimestre 2025 ; AFP et GivingTuesday, 2026) quand un chiffre publié existe, sinon à des hypothèses de l'équipe :
 
 | Indicateur | Jeu synthétique | Repère |
 |---|---|---|

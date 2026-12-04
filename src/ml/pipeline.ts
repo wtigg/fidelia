@@ -87,7 +87,7 @@ export interface ModelReport extends ExperimentResult {
   deployedAuto: boolean
 }
 
-/** Requis de données RD1 (RAPPORT §5.4) : au moins 100 cas positifs dans l'historique, sinon la règle RFM */
+/** Requis de données RD1 : au moins 100 cas positifs dans l'historique, sinon la règle RFM */
 export const MIN_POSITIVES = 100
 
 /** Nombre de cas positifs dans l'historique (toutes photos, entraînement + validation + test) */

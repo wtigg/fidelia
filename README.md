@@ -26,7 +26,7 @@ Projet d'équipe, TECH60711 *Réalisation d'applications d'IA*, HEC Montréal, a
 | AUC-PR « don plus élevé que le dernier », **vrais donateurs** (KDD 98) : passe R1 (0,040 ≥ 0,035) et R2 | **0,040** [0,033–0,050] | 0,019 [0,017–0,021] |
 | Valeur ciblée, 4 listes, 100 contacts (donateurs fictifs ; pondérée par l'effet supposé de chaque relance ; `reports/impact-42.json`) | **× 4,8** vs RFM, × 4,9 vs hasard | |
 | Condition de déploiement R1 + R2 remplie, 5 jeux générés × 4 modèles | **15 / 20** | |
-| Requis de performance R1 à R6 validés par le meilleur candidat (6 requis × 4 modèles) | **17 / 24** (échecs discutés dans le rapport) | |
+| Requis de performance R1 à R6 validés par le meilleur candidat (6 requis × 4 modèles) | **17 / 24** (échecs détaillés dans la fiche du modèle) | |
 
 **Gouvernance.** Un modèle n'est déployé que s'il fait au moins 2 fois mieux que le hasard (R1) et bat la règle RFM de façon significative (R2). Sinon, l'application garde la règle RFM : c'est le cas aujourd'hui pour la hausse du don mensuel. R3 à R6 sont des alertes, à examiner par un humain avant tout usage réel : le passage au mensuel (R6) et la réactivation (R5, R6) en portent une.
 
@@ -98,12 +98,8 @@ Les fichiers `.txt` de `reports/` sont la sortie console des scripts, redirigée
 
 ## Documentation
 
-- [`docs/RAPPORT.md`](docs/RAPPORT.md) : rapport complet, structuré selon la grille du cours
-- [`docs/ANNEXES.md`](docs/ANNEXES.md) : annexes du rapport (calculs détaillés, commandes, risques et leçons complémentaires)
-- [`docs/GRILLE.md`](docs/GRILLE.md) : correspondance entre la grille d'évaluation et le livrable
-- [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) : fiche du modèle
-- [`docs/DATASHEET-synthetique.md`](docs/DATASHEET-synthetique.md) et [`docs/DATASHEET-kdd98.md`](docs/DATASHEET-kdd98.md) : datasheets (Gebru et al., 2021)
-- [`docs/PRESENTATION.md`](docs/PRESENTATION.md) : affiche et script de démonstration
+- [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) : fiche du modèle (Mitchell et al., 2019)
+- [`docs/DATASHEET-synthetique.md`](docs/DATASHEET-synthetique.md) et [`docs/DATASHEET-kdd98.md`](docs/DATASHEET-kdd98.md) : fiches des données (Gebru et al., 2021)
 
 ## Architecture
 
@@ -118,7 +114,7 @@ src/
              automatisations, modèle IA, données
 scripts/     entraînement, évaluation, calibration, robustesse, KDD 98, export
 verification/  vérification indépendante avec scikit-learn
-docs/        rapport et documentation
+docs/        fiche du modèle et fiches des données
 ```
 
 Tout le calcul tourne dans le navigateur ; aucune donnée ne quitte le poste. Le jeu de démonstration charge un modèle pré-entraîné. Un import CSV déclenche un réentraînement dans un Web Worker.

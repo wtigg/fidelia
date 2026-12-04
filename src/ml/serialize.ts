@@ -3,7 +3,7 @@
  * Les métriques et courbes sont arrondies à 1e-6 pour alléger le fichier. Les paramètres qui servent à prédire
  * (seuils des arbres, poids, moyennes) restent en pleine précision : un seuil d'arbre est une valeur observée
  * dans les données ; arrondi vers le bas, il envoie dans l'autre branche les donateurs situés pile sur le seuil,
- * et les scores de l'application ne correspondent plus à ceux du rapport.
+ * et les scores de l'application ne correspondent plus à ceux de reports/synthetique-42.json.
  */
 export const MODEL_PARAM_KEYS = new Set(['logistic', 'gbdt', 'rfm', 'rfmModel', 'means'])
 

@@ -10,7 +10,7 @@
 1. Ne pas nommer l'organisation commanditaire à des fins pédagogiques : on dit « une organisation nationale de vétérans ».
 2. Prévenir les contacts d'Epsilon indiqués dans la documentation si des résultats sont produits ou publiés.
 
-**Action pour l'équipe :** envoyer un court courriel de notification avant la remise du rapport.
+**Action :** prévenir Epsilon par un court courriel avant toute publication des résultats.
 
 ## 2. Composition
 

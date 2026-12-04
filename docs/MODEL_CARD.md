@@ -128,7 +128,7 @@ L'âge et la région ne sont **pas** des variables du modèle. Pourtant :
 1. Les données synthétiques reflètent les hypothèses du générateur. KDD 98 valide la **méthode** sur deux tâches voisines : la réactivation d'inactifs et un don plus élevé que le dernier, chez des inactifs. Il ne valide pas le modèle de hausse du mensuel, qui n'est d'ailleurs pas déployé. Sur KDD 98, la réactivation échoue à R1.
 2. Les modèles prédisent une **propension**, pas l'**effet causal** d'une action. Un groupe témoin (environ 10 %, tiré donateur par donateur) existe déjà dans le prototype pour mesurer l'effet réel.
 3. Petits effectifs de test pour les mensuels (environ 700 à 800 exemples), d'où des intervalles de confiance larges.
-4. Deux fuites de données ont été trouvées et corrigées pendant le projet (voir RAPPORT, leçon 2). Tout nouveau calcul de variable doit être revu sous cet angle.
+4. Deux fuites de données ont été trouvées et corrigées pendant le projet (un donateur inscrit le jour même était compté comme inactif, par exemple). Tout nouveau calcul de variable doit être revu sous cet angle.
 5. Boucle de rétroaction (Sculley et al., 2015) : une fois les relances lancées, les étiquettes futures sont influencées par le modèle. Le groupe témoin sert aussi à garder des données d'entraînement non biaisées.
 
 ## Surveillance en production

@@ -9,7 +9,7 @@ import kdd from '../../data/kdd98.json'
 import { Button, Logo, cx } from '../ui.tsx'
 
 /**
- * Visite guidée : écran d'accueil, 7 étapes, écran de fin. Alignée sur le script de démonstration (docs/PRESENTATION.md).
+ * Visite guidée : écran d'accueil, 7 étapes, écran de fin. Alignée sur le script de démonstration.
  * Chaque étape ouvre la bonne page, fait défiler jusqu'à la zone utile, l'éclaire (le reste de l'écran s'assombrit)
  * et accroche la bulle juste à côté. Le projecteur et la bulle glissent d'une zone à l'autre.
  * Clavier : flèches gauche et droite, Entrée, Échap.
